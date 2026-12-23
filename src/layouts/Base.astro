@@ -41,6 +41,7 @@ const organization = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0552d5" />
     <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     {noindex ? <meta name="robots" content="noindex" /> : (
       <>
         <link rel="canonical" href={abs(href(lang, page))} />
@@ -55,7 +56,11 @@ const organization = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={abs(href(lang, page))} />
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
-    <meta property="og:image" content={abs(asset('brand/share.png'))} />
+    <meta property="og:image" content={abs(asset(`brand/share-${lang}.jpg`))} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${company.brand}. ${t(lang).home.heading}`} />
     <meta name="twitter:card" content="summary_large_image" />
     {page === '' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />}
   </head>

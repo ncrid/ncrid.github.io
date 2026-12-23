@@ -22,6 +22,8 @@ Semua bentuk berasal dari logo. Halaman baru memakai token di `src/styles/global
 
 **Tautan.** Garis di bawah teks berujung bulat, bukan `text-decoration`. Tebalnya diatur `--bar` (0px menyembunyikan) di `global.css`; menebal saat disorot. Di navigasi garis hanya muncul saat disorot.
 
+**Pratinjau tautan.** `public/brand/share-en.jpg` dan `share-id.jpg` (1200×630, di bawah 300 KB) tampil saat tautan dibagikan. Logo dan slogan harus tetap di dalam kotak tengah 630×630 karena WhatsApp bisa memotongnya. Kalau slogan di hero berubah, gambar ini perlu dibuat ulang.
+
 **Hindari.** Gradasi, kartu dengan ikon, bingkai jendela tiruan, label huruf kapital di atas judul, panah pada tautan, angka atau testimoni yang tidak bisa dibuktikan, serta foto orang dari stok.
 
 **Foto.** Hanya foto gedung di beranda: bernada biru Nacara di hero, dan sebagai siluet samar bernada `--night` di bidang produk (`Towers.astro`). Teks putih di atasnya harus tetap terbaca.
