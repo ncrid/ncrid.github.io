@@ -1,7 +1,7 @@
 ---
 import { t, href, type Lang } from '../i18n';
 const { lang, page } = Astro.props as { lang: Lang; page: string };
-const langs: Lang[] = ['id', 'en'];
+const langs: Lang[] = ['en', 'id'];
 ---
 <ul class="langs" aria-label={t(lang).langLabel}>
   {langs.map((l) => (

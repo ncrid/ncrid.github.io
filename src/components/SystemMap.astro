@@ -34,11 +34,11 @@ const outbound = right.map((y) => {
 </svg>
 <style>
   svg { width: 100%; height: auto; }
-  .lines path { fill: none; stroke: #b9d3ff; stroke-width: 2.5; }
+  .lines path { fill: none; stroke: var(--map-line, #b9d3ff); stroke-width: 2.5; }
   .from rect { fill: #063a9c; stroke: #7fabf5; }
   .to rect { fill: #fff; }
   text { fill: #fff; font-size: 17px; font-weight: 560; text-anchor: middle; }
-  .to text { fill: var(--ink); }
+  .to text { fill: var(--night); }
   .hub { fill: #fff; }
   use { fill: var(--blue); }
   .r { fill: var(--blue-deep); }

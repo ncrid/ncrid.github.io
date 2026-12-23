@@ -11,11 +11,11 @@ export const en: Dictionary = {
   home: {
     title: 'Nacara | Technology solutions for companies',
     description:
-      'Nacara (PT Nalar Cakra Rekacipta) builds software and integrates company systems, and is developing Cexas Vision Intelligence.',
-    heading: 'Technology that follows the way your company works',
-    lead: 'Nacara builds software and connects the systems you already use. We also develop our own products, starting with Cexas.',
+      'Nacara (PT Nalar Cakra Rekacipta) develops custom software, integrates business systems and builds its own technology products.',
+    heading: 'Technology built around the way your business works',
+    lead: 'Nacara develops custom software and integrates the systems your business already relies on, from the first design to support after launch.',
     primary: 'See our solutions',
-    secondary: 'Meet Cexas',
+    secondary: 'View our products',
     solutionsHeading: 'What we do for clients',
     solutionsLead: 'Work can begin with one well-defined problem and grow as the need does.',
     productLink: 'More about',
@@ -132,6 +132,7 @@ export const en: Dictionary = {
   },
   band: { heading: 'Have a system that needs building or fixing?', action: 'Talk to us' },
   footer: { summary: 'Technology solutions and product development.', social: 'Social media' },
+  theme: 'Dark theme',
   motion: { pause: 'Pause animations', play: 'Play animations' },
   notFound: { heading: 'Page not found', text: 'The address may be mistyped, or the page has moved.', action: 'Go to home' },
 };

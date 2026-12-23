@@ -26,7 +26,7 @@ const others = products.filter((p) => p !== featured);
         <p class="lead">{s.home.lead}</p>
         <div class="actions">
           <a class="button white" href={href(lang, 'solutions')}>{s.home.primary}</a>
-          {featured && <a class="plain" href={href(lang, `products/${featured.id}`)}>{s.home.secondary}</a>}
+          <a class="plain" href={href(lang, 'products')}>{s.home.secondary}</a>
         </div>
       </div>
       <SystemMap lang={lang} />
@@ -83,10 +83,17 @@ const others = products.filter((p) => p !== featured);
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
   .plain { padding-block: 0.6rem; color: #fff; font-weight: 600; }
 
+  /* Dark theme: navy instead of bright blue, so the hero carries the same weight as the sections below. */
+  :global([data-theme='dark']) .hero { --map-line: #7fabf5; isolation: isolate; background: var(--block); }
+  :global([data-theme='dark']) .hero > img { mix-blend-mode: luminosity; opacity: 0.6; }
+  :global([data-theme='dark']) .hero::after { background: linear-gradient(90deg, var(--block) 8%, rgb(15 29 69 / 0.7) 40%, rgb(15 29 69 / 0.15)); }
+  :global([data-theme='dark']) .hero .button { background: var(--blue); color: #fff; }
+  :global([data-theme='dark']) .hero .button:hover { background: var(--blue-deep); }
+
   .solutions { padding-block: var(--section); }
   .intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
 
-  .product { background: var(--ink); color: #fff; }
+  .product { background: var(--night); color: #fff; }
   .product .wrap { display: grid; grid-template-columns: 1fr 1.9fr; gap: 2.25rem clamp(2rem, 4.5vw, 4rem); align-items: center; padding-block: var(--section); }
   .product .lead { margin-top: 0.9rem; }
   .status { margin-top: 0.9rem; color: var(--cyan); }

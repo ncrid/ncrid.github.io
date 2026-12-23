@@ -9,10 +9,11 @@ const { items, lang, brief = false } = Astro.props;
 </ul>
 <style>
   ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; }
-  .full { --scene: #fff; } /* the full list sits on --mist */
+  .full { --scene: var(--paper); } /* the full list sits on --mist */
   .brief { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
   div { aspect-ratio: 16/10; overflow: hidden; border-radius: var(--radius) var(--radius) 1.6rem var(--radius); }
   h3 { margin-top: 0.7rem; }
+  .brief div { border: 1px solid var(--card-edge, var(--line)); }
   .brief h3 { font-size: 0.9375rem; font-weight: 560; }
   p { color: var(--ink-soft); font-size: 0.9375rem; }
   @media (max-width: 54rem) { ul { grid-template-columns: 1fr 1fr; } .brief { grid-template-columns: repeat(3, 1fr); } }

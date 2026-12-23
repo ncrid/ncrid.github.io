@@ -45,13 +45,15 @@ const text = entry.data.text[lang];
   </div>
 </Base>
 <style>
-  .page-head { display: grid; grid-template-columns: 1fr 19rem; gap: 2rem; align-items: center; }
+  /* Every section follows the same four columns, 1.5rem apart. */
+  .page-head { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) calc((100% - 4.5rem) / 4); align-items: center; }
   h1 { margin-top: 0.6rem; }
   .context { background: var(--mist); border-bottom-right-radius: var(--bend); }
-  .context .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem clamp(2rem, 7vw, 7rem); padding-block: clamp(2rem, 4vw, 3rem); }
-  .context h2 { font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; }
-  .context li { margin-top: 0.75rem; max-width: 26rem; }
+  .context .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; padding-block: clamp(2rem, 4vw, 3rem); }
+  .context h2 { font-size: 1.0625rem; letter-spacing: 0; }
+  .context ul { margin-top: 0.75rem; border-bottom: 1px solid var(--line); }
+  .context li { padding-block: 0.7rem; border-top: 1px solid var(--line); }
   .others { padding-bottom: var(--section); }
-  .others h2 { margin-bottom: 1rem; }
+  .others h2 { margin-bottom: 1.5rem; }
   @media (max-width: 54rem) { .page-head { grid-template-columns: 1fr; } .page-head :global(svg) { max-width: 16rem; } .context .wrap { grid-template-columns: 1fr; } }
 </style>

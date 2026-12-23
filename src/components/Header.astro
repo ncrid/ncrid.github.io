@@ -1,6 +1,7 @@
 ---
 import { t, href, asset, type Lang } from '../i18n';
 import LangSwitch from './LangSwitch.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 const { lang, page } = Astro.props as { lang: Lang; page: string };
 const s = t(lang);
 const links = [
@@ -11,7 +12,7 @@ const links = [
 ---
 <header>
   <div class="wrap bar">
-    <a class="logo" href={href(lang)}><img src={asset('brand/logo.svg')} alt="Nacara" width="966" height="189" /></a>
+    <a class="logo" href={href(lang)}><img class="light" src={asset('brand/logo.svg')} alt="Nacara" width="966" height="189" /><img class="dark" src={asset('brand/logo-on-dark.svg')} alt="Nacara" width="966" height="189" loading="lazy" /></a>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="nav">{s.menu}</button>
     <div class="panel" id="nav">
       <nav aria-label={s.navLabel}>
@@ -21,7 +22,7 @@ const links = [
           ))}
         </ul>
       </nav>
-      <LangSwitch lang={lang} page={page} />
+      <div class="settings"><LangSwitch lang={lang} page={page} /><ThemeSwitch lang={lang} /></div>
       <a class="button" href={href(lang, 'contact')} aria-current={page === 'contact' ? 'page' : undefined}>{s.nav.contact}</a>
     </div>
   </div>
@@ -43,12 +44,15 @@ const links = [
   header { position: sticky; top: 0; z-index: 10; background: var(--ground); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 4.75rem; }
   .logo img { width: 13rem; height: auto; }
+  .dark, :global([data-theme='dark']) .light { display: none; }
+  :global([data-theme='dark']) .dark { display: block; }
+  .settings { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .panel, nav ul { display: flex; align-items: center; }
   .panel { gap: 1.25rem; }
   nav ul { gap: 0.5rem; }
   nav a { display: block; padding: 0.55rem 0.8rem; color: var(--ink); font-weight: 520; text-decoration: none; }
-  nav a:hover { color: var(--blue-deep); text-decoration: underline; }
-  nav a[aria-current] { color: var(--blue-deep); }
+  nav a:hover { color: var(--link); text-decoration: underline; }
+  nav a[aria-current] { color: var(--link); }
   .panel .button { padding-block: 0.65rem; }
   .toggle { display: none; }
 

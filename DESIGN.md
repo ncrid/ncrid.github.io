@@ -2,13 +2,15 @@
 
 Semua bentuk berasal dari logo. Halaman baru memakai token di `src/styles/global.css`, tidak membuat warna atau ukuran sendiri.
 
-**Warna.** Putih sebagai dasar. `--blue-deep` untuk bidang besar, `--blue` untuk tombol dan huruf logo, `--ink` untuk teks dan bidang produk, `--mist` untuk bidang tenang. `--cyan` hanya dipakai di atas `--ink`, mengikuti versi gelap logo.
+**Warna.** Putih sebagai dasar. `--blue-deep` untuk bidang besar, `--blue` untuk tombol dan huruf logo, `--ink` untuk teks, `--night` untuk bidang produk, `--mist` untuk bidang tenang. `--cyan` hanya dipakai di atas `--night`, mengikuti versi gelap logo.
 
-**Huruf.** Archivo saja. Judul memakai lebar 114% agar serasi dengan wordmark yang melebar; teks isi memakai lebar normal.
+**Tema gelap.** Dipilih lewat tombol di header; bawaannya terang. Komponen memakai token, bukan warna langsung: `--ink` untuk teks, `--ground`, `--mist`, dan `--paper` untuk bidang yang ikut tema, `--night` untuk bidang yang selalu gelap, `--link` untuk tautan, `--block` untuk panel besar berwarna merek (biru di tema terang, navy di tema gelap), dan `--draw-*` untuk garis gambar.
+
+**Huruf.** Plus Jakarta Sans saja. Judul memakai tebal 700 dengan jarak huruf sedikit rapat; teks isi memakai tebal 400.
 
 **Skala.** Judul halaman paling besar 3,1rem, judul bagian 1,9rem, teks isi 1rem. Jarak antarbagian memakai `--section`. Halaman harus terasa padat: setiap bagian berisi visual atau informasi, bukan ruang kosong.
 
-**Visual.** Solusi dan produk memakai satu gaya gambar: alas `--mist`, garis luar tebal `--blue-deep`, isi `--art-pale`, dan satu aksen `--blue`. Satu objek besar per gambar, tanpa latar ruangan. Gaya ini juga dipakai di atas bidang `--ink`. Digambar sebagai SVG dengan warna token. Teks di dalamnya diambil dari `src/i18n`, jadi ikut dua bahasa. `--alert` dan `--alert-deep` hanya untuk insiden pada gambar produk. Beri keterangan bila data di gambar adalah contoh.
+**Visual.** Solusi dan produk memakai satu gaya gambar: alas `--mist`, garis luar tebal `--blue-deep`, isi `--art-pale`, dan satu aksen `--blue`. Satu objek besar per gambar, tanpa latar ruangan. Di atas bidang `--night` dengan siluet gedung, alasnya tembus pandang dan garisnya biru muda; warnanya diatur di `Towers.astro`. Digambar sebagai SVG dengan warna token. Teks di dalamnya diambil dari `src/i18n`, jadi ikut dua bahasa. `--alert` dan `--alert-deep` hanya untuk insiden pada gambar produk. Beri keterangan bila data di gambar adalah contoh.
 
 **Latar putih.** Area putih memakai siluet teknologi `src/assets/tech-silhouette.svg` secara otomatis. Warnanya harus tetap sangat muda agar teks di atasnya mudah dibaca.
 
@@ -20,4 +22,4 @@ Semua bentuk berasal dari logo. Halaman baru memakai token di `src/styles/global
 
 **Hindari.** Gradasi, kartu dengan ikon, bingkai jendela tiruan, label huruf kapital di atas judul, panah pada tautan, angka atau testimoni yang tidak bisa dibuktikan, serta foto orang dari stok.
 
-**Foto.** Hanya foto gedung di beranda: bernada biru Nacara di hero, dan sebagai siluet samar bernada `--ink` di bidang produk (`Towers.astro`). Teks putih di atasnya harus tetap terbaca.
+**Foto.** Hanya foto gedung di beranda: bernada biru Nacara di hero, dan sebagai siluet samar bernada `--night` di bidang produk (`Towers.astro`). Teks putih di atasnya harus tetap terbaca.

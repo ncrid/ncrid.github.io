@@ -35,13 +35,13 @@ const cameras: { x: number; y: number; alarm?: boolean; cone: string }[] = [
   svg { width: 100%; height: 100%; }
   path, rect, circle { vector-effect: non-scaling-stroke; }
   .cones path { fill: var(--blue); fill-opacity: 0.12; }
-  .racks rect { fill: var(--art-pale); stroke: var(--blue-deep); stroke-width: 2.5; }
-  .wall { fill: none; stroke: var(--blue-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .zone { fill: var(--alert); fill-opacity: 0.22; stroke: var(--alert-deep); stroke-width: 2.5; }
+  .racks rect { fill: var(--draw-fill, var(--art-pale)); stroke: var(--draw-line, var(--blue-deep)); stroke-width: 2.5; }
+  .wall { fill: none; stroke: var(--draw-line, var(--blue-deep)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .zone { fill: var(--alert); fill-opacity: 0.22; stroke: var(--draw-alert, var(--alert-deep)); stroke-width: 2.5; }
   .tracks path { fill: none; stroke: var(--art-thin); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
   .person { fill: #fff; stroke: var(--blue); stroke-width: 3; offset-distance: calc(38% + var(--n) * 22%); }
   .cams circle { fill: var(--blue); stroke: #fff; stroke-width: 2; }
-  .cams .alarm { fill: var(--alert-deep); }
+  .cams .alarm { fill: var(--draw-alert, var(--alert-deep)); }
   text { fill: var(--ink); font-size: 26px; font-weight: 560; }
     @media (prefers-reduced-motion: no-preference) {
     .person { animation: walk calc(15s + var(--n) * 4s) linear calc(var(--n) * -6s) infinite alternate; }

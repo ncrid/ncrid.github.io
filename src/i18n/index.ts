@@ -6,10 +6,10 @@ const dictionaries = { id, en };
 
 export const t = (lang: Lang) => dictionaries[lang];
 
-/** Used by every page under pages/[...lang]: Indonesian at /, English at /en/. */
+/** Used by every page under pages/[...lang]: English at /, Indonesian at /id/. */
 export const langPaths = () => [
-  { params: { lang: undefined }, props: { lang: 'id' as Lang } },
-  { params: { lang: 'en' }, props: { lang: 'en' as Lang } },
+  { params: { lang: undefined }, props: { lang: 'en' as Lang } },
+  { params: { lang: 'id' }, props: { lang: 'id' as Lang } },
 ];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -19,4 +19,4 @@ export const asset = (path: string) => `${base}/${path}`;
 
 /** Path to a page. `page` has no slashes at either end: '' is home, 'products/cexas'. */
 export const href = (lang: Lang, page = '') =>
-  `${base}/${[lang === 'en' ? 'en' : '', page].filter(Boolean).join('/')}/`.replace(/\/{2,}$/, '/');
+  `${base}/${[lang === 'id' ? 'id' : '', page].filter(Boolean).join('/')}/`.replace(/\/{2,}$/, '/');

@@ -22,7 +22,7 @@ const organization = {
   '@type': 'Organization',
   name: company.brand,
   legalName: company.legalName,
-  url: abs(href('id')),
+  url: abs(href('en')),
   logo: abs(asset('brand/logo.svg')),
   ...(company.email && { email: company.email }),
   ...(company.phone && { telephone: company.phone }),
@@ -36,7 +36,7 @@ const organization = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>try { document.documentElement.dataset.motion = localStorage.getItem('motion') || 'playing'; } catch {}</script>
+    <script is:inline>try { document.documentElement.dataset.motion = localStorage.getItem('motion') || 'playing'; if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0552d5" />
@@ -46,7 +46,7 @@ const organization = {
         <link rel="canonical" href={abs(href(lang, page))} />
         <link rel="alternate" hreflang="id" href={abs(href('id', page))} />
         <link rel="alternate" hreflang="en" href={abs(href('en', page))} />
-        <link rel="alternate" hreflang="x-default" href={abs(href('id', page))} />
+        <link rel="alternate" hreflang="x-default" href={abs(href('en', page))} />
       </>
     )}
     <meta property="og:type" content="website" />

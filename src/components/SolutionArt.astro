@@ -41,13 +41,13 @@ const release = 'M164 105H184Q200 105 200 89V62';
   </>)}
 </svg>
 <style>
-  svg { width: 100%; height: auto; background: var(--mist); border-radius: var(--radius) var(--radius) 1.6rem var(--radius); box-shadow: 0 0 0 6px #fff; }
-  .pale { fill: var(--art-pale); } .blue { fill: var(--blue); } .phone { fill: #fff; stroke: var(--blue-deep); stroke-width: 5; }
-  .edge { stroke: var(--blue-deep); stroke-width: 4; }
-  .line { fill: none; stroke: var(--blue-deep); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  svg { width: 100%; height: auto; background: var(--mist); border-radius: var(--radius) var(--radius) 1.6rem var(--radius); box-shadow: 0 0 0 6px var(--ground); }
+  .pale { fill: var(--art-pale); } .blue { fill: var(--blue); } .phone { fill: var(--paper); stroke: var(--draw-line, var(--blue-deep)); stroke-width: 5; }
+  .edge { stroke: var(--draw-line, var(--blue-deep)); stroke-width: 4; }
+  .line { fill: none; stroke: var(--draw-line, var(--blue-deep)); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
   .dash { stroke-dasharray: 2 10; } .thin { fill: none; stroke: var(--art-thin); stroke-width: 5; stroke-linecap: round; }
   .ghost { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-dasharray: 5 5; }
-  .ring { fill: #fff; stroke: var(--blue); stroke-width: 9; } .small { stroke-width: 5; }
+  .ring { fill: var(--paper); stroke: var(--blue); stroke-width: 9; } .small { stroke-width: 5; }
   .packet { fill: #fff; stroke: var(--blue); stroke-width: 3; opacity: 0; }
   .tracker { offset-distance: 100%; offset-rotate: 0deg; }
   .faint { opacity: 0.25; }

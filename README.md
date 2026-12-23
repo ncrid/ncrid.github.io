@@ -22,7 +22,7 @@ Butuh Node 22.12 atau lebih baru.
 | Teks halaman | `src/i18n/id.ts` dan `src/i18n/en.ts` |
 | Warna, huruf, jarak | `src/styles/global.css` (aturannya di `DESIGN.md`) |
 
-Bahasa Indonesia ada di `/`, bahasa Inggris di `/en/`. Build akan gagal bila salah satu terjemahan belum diisi.
+Bahasa Inggris (default) ada di `/`, bahasa Indonesia di `/id/`. Alamat lama `/en/` dialihkan ke `/`. Build akan gagal bila salah satu terjemahan belum diisi.
 
 ## Menambah produk
 

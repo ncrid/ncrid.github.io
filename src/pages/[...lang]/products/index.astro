@@ -38,7 +38,7 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
 </Base>
 <style>
   ul { display: grid; gap: 1.5rem; padding-bottom: var(--section); }
-  li { padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--ink); color: #fff; border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  li { padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--night); color: #fff; border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
   .media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
   .lead { margin-top: 1rem; }
   .status { margin-top: 1rem; color: var(--cyan); }

@@ -1,9 +1,9 @@
 ---
 const { heading, items } = Astro.props as { heading: string; items: { title: string; text: string }[] };
-// Three, six, ... items fill three columns under the heading. Other counts sit beside it.
-const thirds = items.length % 3 === 0;
+// Counts that divide by three or four fill full-width columns under the heading. Other counts sit beside it.
+const columns = [3, 4].find((n) => items.length % n === 0);
 ---
-<section class:list={{ thirds }}>
+<section class:list={[columns && `full c${columns}`]}>
   <h2>{heading}</h2>
   <dl class:list={{ even: items.length % 2 === 0 }}>
     {items.map((item) => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
@@ -13,11 +13,13 @@ const thirds = items.length % 3 === 0;
   section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: var(--section); }
   dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.75rem 2.5rem; }
   .even { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-  .thirds { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .thirds dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-  .thirds dl div { padding-top: 1rem; border-top: 2px solid var(--blue); }
+  .full { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .full dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .c4 dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .full dl div { padding-top: 1rem; border-top: 2px solid var(--blue); }
   dt { font-size: 1.0625rem; font-weight: 640; line-height: 1.3; }
   dd { margin-top: 0.4rem; max-width: 26rem; color: var(--ink-soft); }
   @media (max-width: 54rem) { section { grid-template-columns: 1fr; } }
-  @media (max-width: 44rem) { .thirds dl { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+  @media (max-width: 60rem) { .c4 dl { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 44rem) { .full dl { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
 </style>

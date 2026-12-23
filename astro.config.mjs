@@ -10,6 +10,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
-  i18n: { defaultLocale: 'id', locales: ['id', 'en'] },
-  integrations: [sitemap({ i18n: { defaultLocale: 'id', locales: { id: 'id-ID', en: 'en' } } })],
+  integrations: [sitemap({
+    i18n: { defaultLocale: 'en', locales: { en: 'en', id: 'id-ID' } },
+    filter: (page) => !new URL(page).pathname.startsWith(`${base.replace(/\/$/, '')}/en/`), // redirects only
+  })],
 });

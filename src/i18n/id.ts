@@ -9,11 +9,11 @@ export const id = {
   home: {
     title: 'Nacara | Solusi teknologi untuk perusahaan',
     description:
-      'Nacara (PT Nalar Cakra Rekacipta) membangun perangkat lunak dan mengintegrasikan sistem perusahaan, serta mengembangkan Cexas Vision Intelligence.',
+      'Nacara (PT Nalar Cakra Rekacipta) mengembangkan perangkat lunak kustom, mengintegrasikan sistem perusahaan, dan membangun produk teknologi sendiri.',
     heading: 'Teknologi yang mengikuti cara perusahaan Anda bekerja',
-    lead: 'Nacara membangun perangkat lunak dan menghubungkan sistem yang sudah Anda pakai. Kami juga mengembangkan produk sendiri, dimulai dari Cexas.',
+    lead: 'Nacara mengembangkan perangkat lunak kustom dan mengintegrasikan sistem yang sudah diandalkan perusahaan Anda, dari perancangan hingga dukungan setelah peluncuran.',
     primary: 'Lihat solusi kami',
-    secondary: 'Kenali Cexas',
+    secondary: 'Lihat produk kami',
     solutionsHeading: 'Yang kami kerjakan untuk klien',
     solutionsLead: 'Pekerjaan bisa dimulai dari satu masalah yang jelas, lalu berkembang sesuai kebutuhan.',
     productLink: 'Selengkapnya tentang',
@@ -130,6 +130,7 @@ export const id = {
   },
   band: { heading: 'Punya sistem yang perlu dibangun atau dibenahi?', action: 'Bicarakan dengan kami' },
   footer: { summary: 'Solusi teknologi dan pengembangan produk.', social: 'Media sosial' },
+  theme: 'Tema gelap',
   motion: { pause: 'Hentikan animasi', play: 'Jalankan animasi' },
   notFound: { heading: 'Halaman tidak ditemukan', text: 'Alamatnya mungkin salah ketik atau halamannya sudah dipindahkan.', action: 'Ke beranda' },
 };

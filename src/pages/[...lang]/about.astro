@@ -93,8 +93,10 @@ const mark = asset('brand/mark.svg');
 <style>
   .story { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; padding-top: clamp(2.5rem, 5vw, 4.25rem); padding-bottom: var(--section); }
   h1 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
-  .plate { position: relative; overflow: hidden; display: grid; place-items: center; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem); background: var(--blue-deep); border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  .plate { position: relative; overflow: hidden; display: grid; place-items: center; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem); background: var(--block); border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
   .plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .plate { isolation: isolate; }
+  :global([data-theme='dark']) .plate img { mix-blend-mode: luminosity; opacity: 0.6; }
   .plate svg { position: relative; width: 100%; }
   use { fill: #fff; }
   .r { fill: #cfe0ff; }
@@ -107,21 +109,21 @@ const mark = asset('brand/mark.svg');
   .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-block: 2rem 1rem; }
   .do :global(ul.compact) { --column: 12rem; }
   .products { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
-  article { display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--ink); color: #fff; border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
-  article h3 { font-size: 1.5rem; font-stretch: 114%; }
+  article { display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--night); color: #fff; border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  article h3 { font-size: 1.5rem; }
   article p { margin-top: 0.6rem; }
   article .button { margin-top: 1.25rem; }
   .work { background: var(--mist); }
   .work .wrap { padding-bottom: var(--section); }
   .facts { padding-block: var(--section); }
-  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); margin-top: 1.5rem; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
-  .office { display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--blue-deep); color: #fff; }
-  .office h3 { font-size: 1.5rem; font-stretch: 114%; line-height: 1.2; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); margin-top: 1.5rem; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  .office { display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--block); color: #fff; }
+  .office h3 { font-size: 1.5rem; line-height: 1.2; }
   address { max-width: 22rem; font-style: normal; }
   .office ul { display: grid; gap: 0.4rem; margin-top: auto; padding-top: 0.75rem; }
   .office a { color: #fff; font-weight: 600; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
-  dl div { padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem); background: #fff; }
+  dl div { padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem); background: var(--paper); }
   dt { color: var(--ink-soft); font-size: 0.9375rem; }
   dd { margin-top: 0.2rem; font-size: 1.0625rem; font-weight: 620; overflow-wrap: anywhere; }
   @media (max-width: 60rem) { article { grid-template-columns: minmax(0, 1fr); } }

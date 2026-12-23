@@ -81,19 +81,19 @@ const tag = label ? label.length * 5.6 + 14 : 0;
   /* Strokes keep one weight at every size, matching the solution drawings. */
   svg { width: 100%; height: 100%; background: var(--scene, var(--mist)); }
   path, circle, rect { vector-effect: non-scaling-stroke; }
-  .shape, .tyre, .handles, .tail, .post { stroke: var(--blue-deep); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-  .shape { fill: var(--art-pale); } .solid .shape { fill: var(--blue); }
-  .glass, .tyre, .handles { fill: #fff; } .handles { stroke-width: 2.5; }
-  .tail, .post { fill: none; } .tail { stroke-width: 4; } .eye { fill: var(--blue-deep); }
+  .shape, .tyre, .handles, .tail, .post { stroke: var(--draw-line, var(--blue-deep)); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .shape { fill: var(--draw-fill, var(--art-pale)); } .solid .shape { fill: var(--blue); }
+  .glass, .tyre, .handles { fill: var(--draw-gap, #fff); } .handles { stroke-width: 2.5; }
+  .tail, .post { fill: none; } .tail { stroke-width: 4; } .eye { fill: var(--draw-line, var(--blue-deep)); }
   .sign { fill: var(--blue); } .letter { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-  .ground, .smoke { fill: none; stroke: var(--art-thin); stroke-width: 2.5; stroke-linecap: round; }
-  .box { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .alert .box, .hot { stroke: var(--alert-deep); }
-  .bad { fill: var(--alert); fill-opacity: .22; stroke: var(--alert-deep); stroke-width: 2.5; stroke-linejoin: round; }
+  .ground, .smoke { fill: none; stroke: var(--draw-thin, var(--art-thin)); stroke-width: 2.5; stroke-linecap: round; }
+  .box { fill: none; stroke: var(--draw-mark, var(--blue)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .alert .box, .hot { stroke: var(--draw-alert, var(--alert-deep)); }
+  .bad { fill: var(--alert); fill-opacity: .22; stroke: var(--draw-alert, var(--alert-deep)); stroke-width: 2.5; stroke-linejoin: round; }
   .roi { fill: var(--blue); fill-opacity: .1; stroke: var(--blue); stroke-width: 2.5; stroke-dasharray: 6 6; }
-  .count, .arrows { fill: none; stroke: var(--blue-deep); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .dash { stroke-dasharray: 6 9; }
-  .flame { fill: #ffd3cf; stroke: var(--alert-deep); stroke-width: 2.5; stroke-linejoin: round; } .ember { fill: var(--alert); }
-  text { fill: var(--ink); font-size: 14px; font-weight: 600; }
+  .count, .arrows { fill: none; stroke: var(--draw-line, var(--blue-deep)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .dash { stroke-dasharray: 6 9; }
+  .flame { fill: var(--draw-flame, #ffd3cf); stroke: var(--draw-alert, var(--alert-deep)); stroke-width: 2.5; stroke-linejoin: round; } .ember { fill: var(--alert); }
+  text { fill: var(--draw-text, var(--ink)); font-size: 14px; font-weight: 600; }
   .tag rect { fill: var(--alert-deep); }
   .tag text { fill: #fff; font-size: 10px; }
   .flame, .ember { transform-box: fill-box; transform-origin: bottom; }
@@ -136,5 +136,5 @@ const tag = label ? label.length * 5.6 + 14 : 0;
   @keyframes cross-in { from { transform: translateX(-8px); } to { transform: translateX(128px); } }
   @keyframes cross-out { from { transform: translateX(8px); } to { transform: translateX(-128px); } }
   @keyframes rise { from { transform: translateY(12px); opacity: 0; } 35%, 60% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
-  @keyframes flag { 0%, 17% { stroke: var(--blue); } 18%, 100% { stroke: var(--alert-deep); } }
+  @keyframes flag { 0%, 17% { stroke: var(--draw-mark, var(--blue)); } 18%, 100% { stroke: var(--draw-alert, var(--alert-deep)); } }
 </style>
