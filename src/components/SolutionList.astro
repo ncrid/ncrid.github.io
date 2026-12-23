@@ -37,7 +37,14 @@ const { items, lang, compact = false } = Astro.props;
   @media (max-width: 44rem) { ul.six { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 54rem) {
     ul:not(.scope) > li { grid-template-columns: 7rem 1fr; align-items: start; }
-    .scope { grid-column: 1 / -1; }
+    .scope { grid-column: 2; }
     ul.compact > li { grid-template-columns: 7rem 1fr; }
+  }
+  /* Phones: one drawing and one text column. The scope is on each solution's own page. */
+  @media (max-width: 36rem) {
+    ul:not(.scope) > li, ul.compact > li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; }
+    .scope { display: none; }
+    h3 { font-size: 1.125rem; }
+    p { font-size: 0.9375rem; line-height: 1.5; }
   }
 </style>
