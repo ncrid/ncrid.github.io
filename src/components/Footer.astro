@@ -1,0 +1,68 @@
+---
+import { t, href, asset, type Lang } from '../i18n';
+import { company } from '../data/company';
+import LangSwitch from './LangSwitch.astro';
+const { lang, page } = Astro.props as { lang: Lang; page: string };
+const s = t(lang);
+---
+<footer class="on-dark">
+  <div class="wrap">
+    {page !== 'contact' && (
+      <div class="ask">
+        <h2>{s.band.heading}</h2>
+        <a class="button white" href={href(lang, 'contact')}>{s.band.action}</a>
+      </div>
+    )}
+    <div class="base">
+      <div class="who">
+        <img src={asset('brand/logo-on-dark.svg')} alt="Nacara" width="966" height="189" />
+        <p>{s.footer.summary}</p>
+        {company.address && <p>{company.address}</p>}
+      </div>
+      <ul class="links">
+        <li><a href={href(lang, 'solutions')}>{s.nav.solutions}</a></li>
+        <li><a href={href(lang, 'products')}>{s.nav.products}</a></li>
+        <li><a href={href(lang, 'about')}>{s.nav.about}</a></li>
+        {company.email && <li><a href={`mailto:${company.email}`}>{company.email}</a></li>}
+        {company.linkedin && <li><a href={company.linkedin}>LinkedIn</a></li>}
+      </ul>
+    </div>
+    <div class="legal">
+      <p>© {new Date().getFullYear()} {company.legalName}</p>
+      <div class="tools">
+        <button class="motion" type="button" data-pause={s.motion.pause} data-play={s.motion.play}>{s.motion.pause}</button>
+        <LangSwitch lang={lang} page={page} />
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.motion')!;
+  const root = document.documentElement;
+  const label = () => (button.textContent = root.dataset.motion === 'paused' ? button.dataset.play! : button.dataset.pause!);
+  label();
+  button.addEventListener('click', () => {
+    const paused = root.dataset.motion !== 'paused';
+    root.dataset.motion = paused ? 'paused' : 'playing';
+    try { localStorage.setItem('motion', root.dataset.motion); } catch {}
+    label();
+  });
+</script>
+<style>
+  footer { background: var(--ink); color: #fff; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(2.5rem, 4.5vw, 3.75rem); }
+  .ask h2 { max-width: 15em; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem 4rem; padding-block: 2.25rem; }
+  .ask + .base { border-top: 1px solid #2c3857; }
+  .who { display: grid; gap: 1rem; max-width: 24rem; color: var(--on-ink-soft); }
+  .who img { width: 12.5rem; height: auto; }
+  .links { display: flex; flex-wrap: wrap; align-content: start; gap: 0.5rem 2rem; }
+  .links a { display: block; padding-block: 0.35rem; color: #fff; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-bottom: 2rem; color: var(--on-ink-soft); font-size: 0.9375rem; }
+  .tools { display: flex; align-items: center; gap: 1rem; }
+  .motion { padding: 0.5rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+  .motion:hover { color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  .legal :global(.langs) { margin-right: -0.6rem; }
+</style>

@@ -1,0 +1,41 @@
+---
+import { t, type Lang } from '../i18n';
+import FloorPlan from './FloorPlan.astro';
+import Scene from './Scene.astro';
+const { kind, lang } = Astro.props as { kind: 'floorplan' | 'zones' | 'evidence'; lang: Lang };
+const e = t(lang).visual.evidence;
+---
+<div class:list={['visual', kind]}>
+  {kind === 'floorplan' && <FloorPlan lang={lang} />}
+  {kind === 'zones' && <Scene kind="zones" lang={lang} />}
+  {kind === 'evidence' && (
+    <>
+      <div class="shot"><Scene kind="zone" lang={lang} /></div>
+      <div class="log">
+        <p>{e.title}</p>
+        <ol>{e.steps.map(([time, text]) => <li><time>{time}</time><span>{text}</span></li>)}</ol>
+        <code>SHA-256 9f2c7a41…b7e90d</code>
+      </div>
+    </>
+  )}
+</div>
+<style>
+  .visual { aspect-ratio: 16/10; overflow: hidden; background: var(--mist); border-radius: var(--radius) var(--radius) 1.6rem var(--radius); }
+  .floorplan { padding: 1.1rem; }
+  .evidence { display: grid; grid-template-columns: 0.8fr 1.2fr; font-size: 0.8125rem; line-height: 1.35; }
+  .shot { min-height: 0; }
+  .log { background: #fff; border: 1px solid var(--line); border-left: 0; border-bottom-right-radius: 1.6rem; display: flex; flex-direction: column; justify-content: center; padding: 0.75rem 1rem; }
+  .log p { font-weight: 640; }
+  ol { margin: 0.35rem 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 2.7rem 1fr; padding-block: 0.3rem; border-top: 1px solid var(--line); }
+  time { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  code { color: var(--blue-deep); font-size: 0.75rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    li { animation: log 9s linear infinite; }
+    li:nth-child(2) { animation-name: log-2; } li:nth-child(3) { animation-name: log-3; } li:nth-child(4) { animation-name: log-4; }
+  }
+  @keyframes log { 0%, 18% { opacity: 0.3; } 21%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+  @keyframes log-2 { 0%, 29% { opacity: 0.3; } 32%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+  @keyframes log-3 { 0%, 45% { opacity: 0.3; } 48%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+  @keyframes log-4 { 0%, 61% { opacity: 0.3; } 64%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+</style>

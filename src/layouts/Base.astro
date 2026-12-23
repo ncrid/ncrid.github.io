@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { t, href, asset, type Lang } from '../i18n';
+import { company } from '../data/company';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang: Lang;
+  /** Language-neutral path: '' for home, 'products/cexas' for a product. */
+  page: string;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { lang, page, title, description, noindex } = Astro.props;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const fullTitle = page === '' ? title : `${title} | ${company.brand}`;
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.brand,
+  legalName: company.legalName,
+  url: abs(href('id')),
+  logo: abs(asset('brand/logo.svg')),
+  ...(company.email && { email: company.email }),
+  ...(company.phone && { telephone: company.phone }),
+  ...(company.address && { address: company.address }),
+  ...(company.founded && { foundingDate: company.founded }),
+  ...(company.linkedin && { sameAs: [company.linkedin] }),
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>try { document.documentElement.dataset.motion = localStorage.getItem('motion') || 'playing'; } catch {}</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0552d5" />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={abs(href(lang, page))} />
+        <link rel="alternate" hreflang="id" href={abs(href('id', page))} />
+        <link rel="alternate" hreflang="en" href={abs(href('en', page))} />
+        <link rel="alternate" hreflang="x-default" href={abs(href('id', page))} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.brand} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(href(lang, page))} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta property="og:image" content={abs(asset('brand/share.png'))} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {page === '' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang).skip}</a>
+    <Header lang={lang} page={noindex ? "" : page} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} page={noindex ? "" : page} />
+  </body>
+</html>

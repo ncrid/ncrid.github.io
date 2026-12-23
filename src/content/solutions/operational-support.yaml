@@ -1,0 +1,37 @@
+# DRAFT: confirm with the company before launch
+order: 5
+text:
+  id:
+    name: "Dukungan operasional"
+    summary: "Merawat dan mengembangkan sistem setelah diluncurkan."
+    intro:
+      - "Sistem yang sudah dipakai tetap membutuhkan perbaikan, pembaruan keamanan, dan penyesuaian. Kami dapat merawat sistem yang kami bangun maupun sistem yang Anda miliki sebelumnya."
+    scope:
+      - title: "Pemeliharaan"
+        text: "Memperbaiki masalah dan menerapkan pembaruan keamanan."
+      - title: "Pemantauan sistem"
+        text: "Mengawasi ketersediaan dan kinerja aplikasi."
+      - title: "Bantuan pengguna"
+        text: "Menangani pertanyaan dan kendala dari tim Anda."
+      - title: "Pengembangan lanjutan"
+        text: "Menambah fungsi sesuai prioritas yang disepakati."
+    fits:
+      - "Tim internal tidak punya cukup waktu untuk pemeliharaan."
+      - "Pengembang aplikasi sebelumnya sudah tidak tersedia."
+  en:
+    name: "Operational support"
+    summary: "Maintaining and improving systems after launch."
+    intro:
+      - "A system in use still needs fixes, security updates and adjustments. We can maintain systems we built as well as those you already had."
+    scope:
+      - title: "Maintenance"
+        text: "Fixing problems and applying security updates."
+      - title: "System monitoring"
+        text: "Watching application availability and performance."
+      - title: "User support"
+        text: "Handling questions and issues from your team."
+      - title: "Continued development"
+        text: "Adding functions according to agreed priorities."
+    fits:
+      - "Your internal team does not have enough time for maintenance."
+      - "The original developers are no longer available."

@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import NameStory from '../../components/NameStory.astro';
+import ProductMedia from '../../components/ProductMedia.astro';
+import Detections from '../../components/Detections.astro';
+import SystemMap from '../../components/SystemMap.astro';
+import SolutionList from '../../components/SolutionList.astro';
+import Towers from '../../components/Towers.astro';
+import { t, href, asset, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const solutions = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const featured = products.find((p) => p.data.featured) ?? products[0];
+const others = products.filter((p) => p !== featured);
+---
+<Base lang={lang} page="" title={s.home.title} description={s.home.description}>
+  <section class="hero on-dark">
+    <img src={asset('images/hero-towers.webp')} srcset={`${asset('images/hero-towers-small.webp')} 1000w, ${asset('images/hero-towers.webp')} 2000w`} sizes="100vw" alt="" width="2000" height="1000" fetchpriority="high" />
+    <div class="wrap">
+      <div>
+        <h1>{s.home.heading}</h1>
+        <p class="lead">{s.home.lead}</p>
+        <div class="actions">
+          <a class="button white" href={href(lang, 'solutions')}>{s.home.primary}</a>
+          {featured && <a class="plain" href={href(lang, `products/${featured.id}`)}>{s.home.secondary}</a>}
+        </div>
+      </div>
+      <SystemMap lang={lang} />
+    </div>
+  </section>
+
+  <section class="wrap solutions">
+    <div class="intro">
+      <h2>{s.home.solutionsHeading}</h2>
+      <p class="soft">{s.home.solutionsLead}</p>
+    </div>
+    <SolutionList items={solutions} lang={lang} />
+  </section>
+
+  {featured && (
+    <section class="product on-dark towers">
+      <Towers />
+      <div class="wrap">
+        <div class="copy">
+          <h2>{featured.data.name} {featured.data.text[lang].category}</h2>
+          <p class="lead">{featured.data.text[lang].summary}</p>
+          <p class="status">{s.status[featured.data.status]}</p>
+          <a class="button white" href={href(lang, `products/${featured.id}`)}>{s.home.productLink} {featured.data.name}</a>
+        </div>
+        <ProductMedia product={featured} lang={lang} />
+        {featured.data.text[lang].detections.length > 0 && (
+          <div class="strip"><Detections items={featured.data.text[lang].detections} lang={lang} brief /></div>
+        )}
+        {others.length > 0 && (
+          <div class="others">
+            <h3>{s.home.moreProducts}</h3>
+            <ul>
+              {others.map((p) => (
+                <li><a href={href(lang, `products/${p.id}`)}>{p.data.name}</a> {p.data.text[lang].summary}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <NameStory lang={lang} />
+</Base>
+
+<style>
+  .hero { background: var(--blue-deep); color: #fff; border-bottom-right-radius: var(--bend); }
+  /* The photo is already toned to the brand blue; the scrim melts it into the solid colour behind the text. */
+  .hero { position: relative; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--blue-deep) 8%, rgb(5 82 213 / 0.82) 38%, rgb(5 82 213 / 0.3) 75%, rgb(5 82 213 / 0.15)); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .hero .lead { margin-top: 1.15rem; max-width: 31rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+  .plain { padding-block: 0.6rem; color: #fff; font-weight: 600; }
+
+  .solutions { padding-block: var(--section); }
+  .intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
+
+  .product { background: var(--ink); color: #fff; }
+  .product .wrap { display: grid; grid-template-columns: 1fr 1.9fr; gap: 2.25rem clamp(2rem, 4.5vw, 4rem); align-items: center; padding-block: var(--section); }
+  .product .lead { margin-top: 0.9rem; }
+  .status { margin-top: 0.9rem; color: var(--cyan); }
+  .copy .button { margin-top: 1.4rem; }
+  .strip, .others { grid-column: 1 / -1; }
+  .others { display: grid; grid-template-columns: 1fr 1.9fr; gap: 0.5rem clamp(2rem, 4.5vw, 4rem); }
+  .others li { color: var(--on-ink-soft); }
+  .others a { margin-right: 0.75rem; color: #fff; font-weight: 640; }
+
+  @media (max-width: 60rem) {
+    .hero .wrap, .product .wrap, .others { grid-template-columns: minmax(0, 1fr); }
+    .hero .wrap > :global(svg) { max-width: 38rem; }
+    .hero::after { background: linear-gradient(180deg, var(--blue-deep) 15%, rgb(5 82 213 / 0.75) 55%, rgb(5 82 213 / 0.25)); }
+  }
+</style>

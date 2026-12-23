@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DetailList from '../../components/DetailList.astro';
+import DevNote from '../../components/DevNote.astro';
+import NameWords from '../../components/NameWords.astro';
+import ProductMedia from '../../components/ProductMedia.astro';
+import SolutionList from '../../components/SolutionList.astro';
+import Steps from '../../components/Steps.astro';
+import Towers from '../../components/Towers.astro';
+import { t, href, asset, langPaths, type Lang } from '../../i18n';
+import { company } from '../../data/company';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const s = d.about;
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const solutions = (await getCollection('solutions')).sort(byOrder);
+const products = (await getCollection('products')).sort(byOrder);
+const facts = (['brand', 'founded', 'ahu', 'nib'] as const).filter((key) => company[key]);
+const value = (key: (typeof facts)[number]) =>
+  key === 'founded' && company.founded
+    ? new Date(company.founded).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    : company[key];
+const mark = asset('brand/mark.svg');
+---
+<Base lang={lang} page="about" title={s.title} description={s.description}>
+  <div class="wrap">
+    <div class="story">
+      <div class="body"><h1>{s.heading}</h1>{s.body.map((p) => <p class="lead">{p}</p>)}</div>
+      <div class="plate">
+        <img src={asset('images/hero-towers-small.webp')} alt="" width="1000" height="500" />
+        <svg viewBox="20 20 389 189" aria-hidden="true">
+          <use href={`${mark}#n`} /><use href={`${mark}#c`} /><use class="r" href={`${mark}#r`} />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <section class="name">
+    <div class="wrap">
+      <h2>{d.home.nameHeading}</h2>
+      <p class="soft">{d.home.nameLead}</p>
+      <NameWords lang={lang} columns />
+    </div>
+  </section>
+  <section class="wrap do">
+    <h2>{s.doHeading}</h2>
+    <p class="lead soft">{s.doLead}</p>
+    <div class="bar"><h3>{s.servicesHeading}</h3><a href={href(lang, 'solutions')}>{s.servicesLink}</a></div>
+    <SolutionList items={solutions} lang={lang} compact />
+    <div class="products">
+      {products.map((p) => (
+        <article class="on-dark towers">
+          <Towers />
+          <div>
+            <h3>{p.data.name} {p.data.text[lang].category}</h3>
+            <p>{p.data.text[lang].summary}</p>
+            <a class="button white" href={href(lang, `products/${p.id}`)}>{d.home.productLink} {p.data.name}</a>
+          </div>
+          <ProductMedia product={p} lang={lang} />
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="work">
+    <div class="wrap">
+      <DetailList heading={s.workHeading} items={s.work} />
+      <h2>{s.stepsHeading}</h2>
+      <Steps items={s.steps} />
+    </div>
+  </section>
+  <section class="wrap facts">
+    <h2>{s.factsHeading}</h2>
+    <div class="sheet">
+      <div class="office on-dark">
+        <h3>{company.legalName}</h3>
+        {company.address && <address>{company.address}</address>}
+        <ul>
+          {company.email && <li><a href={`mailto:${company.email}`}>{company.email}</a></li>}
+          {company.address && <li><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address)}`}>{s.mapLink}</a></li>}
+        </ul>
+      </div>
+      <dl>
+        {facts.map((key) => <div><dt>{s.facts[key]}</dt><dd>{value(key)}</dd></div>)}
+        <div><dt>{s.facts.field}</dt><dd>{d.footer.summary.replace(/\.$/, '')}</dd></div>
+        <div><dt>{s.facts.products}</dt><dd>{products.map((p) => `${p.data.name} ${p.data.text[lang].category}`).join(', ')}</dd></div>
+      </dl>
+    </div>
+    {(facts.length < 4 || !company.address) && <DevNote>Ada informasi perusahaan yang masih kosong di src/data/company.ts</DevNote>}
+  </section>
+</Base>
+<style>
+  .story { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; padding-top: clamp(2.5rem, 5vw, 4.25rem); padding-bottom: var(--section); }
+  h1 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+  .plate { position: relative; overflow: hidden; display: grid; place-items: center; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem); background: var(--blue-deep); border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  .plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .plate svg { position: relative; width: 100%; }
+  use { fill: #fff; }
+  .r { fill: #cfe0ff; }
+  .body { display: grid; gap: 1.25rem; }
+  .name { background: var(--mist); }
+  .name .wrap { padding-block: clamp(2.25rem, 4vw, 3.5rem); }
+  .name .soft { margin-top: 0.6rem; }
+  .do { padding-block: var(--section); }
+  .do .lead { margin-top: 0.75rem; max-width: 46rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-block: 2rem 1rem; }
+  .do :global(ul.compact) { --column: 12rem; }
+  .products { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
+  article { display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--ink); color: #fff; border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  article h3 { font-size: 1.5rem; font-stretch: 114%; }
+  article p { margin-top: 0.6rem; }
+  article .button { margin-top: 1.25rem; }
+  .work { background: var(--mist); }
+  .work .wrap { padding-bottom: var(--section); }
+  .facts { padding-block: var(--section); }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); margin-top: 1.5rem; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  .office { display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--blue-deep); color: #fff; }
+  .office h3 { font-size: 1.5rem; font-stretch: 114%; line-height: 1.2; }
+  address { max-width: 22rem; font-style: normal; }
+  .office ul { display: grid; gap: 0.4rem; margin-top: auto; padding-top: 0.75rem; }
+  .office a { color: #fff; font-weight: 600; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+  dl div { padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem); background: #fff; }
+  dt { color: var(--ink-soft); font-size: 0.9375rem; }
+  dd { margin-top: 0.2rem; font-size: 1.0625rem; font-weight: 620; overflow-wrap: anywhere; }
+  @media (max-width: 60rem) { article { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 54rem) { .story, .sheet { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 34rem) { dl { grid-template-columns: minmax(0, 1fr); } }
+</style>

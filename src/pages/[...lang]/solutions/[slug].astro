@@ -1,0 +1,57 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import DetailList from '../../../components/DetailList.astro';
+import SolutionArt from '../../../components/SolutionArt.astro';
+import SolutionList from '../../../components/SolutionList.astro';
+import { t, href, langPaths, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+  return langPaths().flatMap(({ params, props }) =>
+    all.map((entry) => ({ params: { ...params, slug: entry.id }, props: { ...props, entry, others: all.filter((o) => o !== entry) } })),
+  );
+}
+const { lang, entry, others } = Astro.props as { lang: Lang; entry: CollectionEntry<'solutions'>; others: CollectionEntry<'solutions'>[] };
+const s = t(lang).solutions;
+const text = entry.data.text[lang];
+---
+<Base lang={lang} page={`solutions/${entry.id}`} title={text.name} description={text.summary}>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <a href={href(lang, 'solutions')}>{s.title}</a>
+        <h1>{text.name}</h1>
+        <p class="lead soft">{text.summary}</p>
+      </div>
+      <SolutionArt id={entry.id} />
+    </div>
+  </div>
+  <div class="context">
+    <div class="wrap">
+      <div>{text.intro.map((p) => <p class="lead">{p}</p>)}</div>
+      <div>
+        <h2>{s.fits}</h2>
+        <ul>{text.fits.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap rest">
+    <DetailList heading={s.scope} items={text.scope} />
+    <section class="others">
+      <h2>{s.others}</h2>
+      <SolutionList items={others} lang={lang} compact />
+    </section>
+  </div>
+</Base>
+<style>
+  .page-head { display: grid; grid-template-columns: 1fr 19rem; gap: 2rem; align-items: center; }
+  h1 { margin-top: 0.6rem; }
+  .context { background: var(--mist); border-bottom-right-radius: var(--bend); }
+  .context .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem clamp(2rem, 7vw, 7rem); padding-block: clamp(2rem, 4vw, 3rem); }
+  .context h2 { font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; }
+  .context li { margin-top: 0.75rem; max-width: 26rem; }
+  .others { padding-bottom: var(--section); }
+  .others h2 { margin-bottom: 1rem; }
+  @media (max-width: 54rem) { .page-head { grid-template-columns: 1fr; } .page-head :global(svg) { max-width: 16rem; } .context .wrap { grid-template-columns: 1fr; } }
+</style>

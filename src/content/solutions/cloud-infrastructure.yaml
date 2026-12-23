@@ -1,0 +1,37 @@
+# DRAFT: confirm with the company before launch
+order: 4
+text:
+  id:
+    name: "Cloud dan infrastruktur"
+    summary: "Menyiapkan lingkungan server yang aman dan mudah dikelola."
+    intro:
+      - "Infrastruktur yang tumbuh tanpa rencana menjadi mahal dan sulit dipulihkan ketika bermasalah. Kami menata ulang lingkungan yang ada atau menyiapkan yang baru, di cloud maupun di server Anda sendiri."
+    scope:
+      - title: "Rancangan arsitektur"
+        text: "Menentukan kebutuhan kapasitas, keamanan, dan anggaran."
+      - title: "Migrasi"
+        text: "Memindahkan aplikasi dengan rencana mundur bila terjadi masalah."
+      - title: "Otomatisasi rilis"
+        text: "Membuat proses rilis yang konsisten dan tercatat."
+      - title: "Cadangan dan pemulihan"
+        text: "Menyiapkan pencadangan serta menguji pemulihannya."
+    fits:
+      - "Server fisik mendekati akhir masa pakainya."
+      - "Proses rilis masih manual dan sering menimbulkan gangguan."
+  en:
+    name: "Cloud and infrastructure"
+    summary: "Server environments that are secure and straightforward to manage."
+    intro:
+      - "Infrastructure that grows without a plan becomes expensive, and hard to recover when something breaks. We reorganise existing environments or set up new ones, in the cloud or on your own servers."
+    scope:
+      - title: "Architecture design"
+        text: "Defining capacity, security and budget requirements."
+      - title: "Migration"
+        text: "Moving applications with a rollback plan in case of problems."
+      - title: "Release automation"
+        text: "Creating a consistent, recorded release process."
+      - title: "Backup and recovery"
+        text: "Setting up backups and testing that they restore."
+    fits:
+      - "Physical servers are close to the end of their life."
+      - "Releases are still manual and often cause disruption."

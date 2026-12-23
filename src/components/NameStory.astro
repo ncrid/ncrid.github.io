@@ -1,0 +1,31 @@
+---
+import NameWords from './NameWords.astro';
+import { t, href, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang).home;
+const about = t(lang).about;
+---
+<section>
+  <div class="wrap">
+    <div>
+      <h2>{s.nameHeading}</h2>
+      <p class="intro">{s.nameLead}</p>
+      <NameWords lang={lang} />
+    </div>
+    <div>
+      <h2>{about.workHeading}</h2>
+      <dl>{about.work.map((w) => <div><dt>{w.title}</dt><dd>{w.text}</dd></div>)}</dl>
+      <a href={href(lang, 'about')}>{s.nameLink}</a>
+    </div>
+  </div>
+</section>
+<style>
+  section { background: var(--mist); }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2.5rem, 7vw, 6.5rem); padding-block: var(--section); }
+  .intro { margin-top: 0.75rem; max-width: 30rem; color: var(--ink-soft); }
+  dd { color: var(--ink-soft); }
+  dl { display: grid; gap: 1.35rem; margin-block: 1.25rem 1.5rem; }
+  dt { font-size: 1.0625rem; font-weight: 640; }
+  dd { max-width: 32rem; }
+  @media (max-width: 54rem) { .wrap { grid-template-columns: 1fr; } }
+</style>

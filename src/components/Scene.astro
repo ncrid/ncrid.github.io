@@ -1,0 +1,138 @@
+---
+// A detection, drawn in the same thick outlines as SolutionArt. `kind` decides what is in front of the camera.
+import { t, type Lang } from '../i18n';
+interface Props { kind: 'people' | 'zone' | 'fire' | 'vehicle' | 'animal' | 'line' | 'zones'; lang: Lang; label?: string }
+const { kind, lang, label } = Astro.props;
+const z = t(lang).visual.zones;
+// x, y of the feet, scale. The solid blue figure is the one the system recognised or follows.
+const people = {
+  people: [[70, 164, 1.1], [160, 164, 1.5], [250, 164, 1.1]],
+  zone: [[160, 164, 1.45]],
+  line: [[84, 170, 1.3], [236, 170, 1.3]],
+  zones: [[102, 142, 1], [259, 142, 1]],
+  fire: [], vehicle: [], animal: [],
+}[kind] as number[][];
+const alert = (i: number) => kind === 'zone' || (kind === 'zones' && i === 1);
+const solid = (i: number) => (kind === 'people' && i === 1) || (kind === 'line' && i === 0) || (kind === 'zones' && i === 0);
+// Detection marker: four corners around the object.
+const corners = (l: number, t: number, r: number, b: number, c = 12) =>
+  `M${l} ${t + c}V${t}H${l + c}M${r - c} ${t}H${r}V${t + c}M${r} ${b - c}V${b}H${r - c}M${l + c} ${b}H${l}V${b - c}`;
+const tag = label ? label.length * 5.6 + 14 : 0;
+// The drawing area is 320 x 200; the wider viewBox leaves clear space around it.
+---
+<svg class={kind} viewBox="-48 -30 416 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {['people', 'fire', 'vehicle', 'animal', 'line'].includes(kind) && <path class="ground" d={`M24 ${kind === 'line' ? 170 : 164}H296`} />}
+  {kind === 'zone' && <path class="bad" d="M78 122H242L286 182H34Z" />}
+  {kind === 'zones' && (
+    <>
+      <path class="roi" d="M36 58H168L186 158H18Z" />
+      <g class="handles">{[[36, 58], [168, 58], [186, 158], [18, 158]].map(([x, y]) => <rect x={x - 5} y={y - 5} width="10" height="10" rx="2" />)}</g>
+      <path class="bad" d="M216 58H302L312 158H206Z" />
+      <path class="count" d="M18 180H186" />
+      <g class="words"><text x="31" y="40">{z.roi}</text><text x="312" y="40" text-anchor="end">{z.zone}</text><text x="198" y="184">{z.line}</text></g>
+    </>
+  )}
+  {kind === 'line' && (
+    <>
+      <path class="count dash" d="M160 22V184" />
+      <g class="arrows"><path d="M140 40H108M118 30 108 40 118 50" /><path d="M180 40H212M202 30 212 40 202 50" /></g>
+    </>
+  )}
+  {people.map(([x, y, s], i) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`} class:list={['person', { alert: alert(i), solid: solid(i) }]}>
+      <g class="mover" style={`--n:${i}`}>
+        <path class="shape" d="M-18 0V-19Q-18-37 0-37T18-19V0Z" /><circle class="shape" cy="-53" r="11" />
+        <path class="box" d={corners(-28, -73, 28, 9)} />
+        {label && <g class="tag"><rect x={-tag / 2} y="-95" width={tag} height="17" rx="2" /><text y="-83" text-anchor="middle">{label}</text></g>}
+      </g>
+    </g>
+  ))}
+  {kind === 'fire' && (
+    <>
+      <g class="smoke"><path d="M222 104Q208 91 222 78T222 52" /><path d="M246 88Q232 75 246 62T246 36" /></g>
+      <g transform="translate(146 164) scale(2.1)"><path class="flame" d="M0 0C-16 0-20-14-12-26-9-20-5-20-5-24-6-36 2-44 6-50 5-38 18-30 18-14 18-4 10 0 0 0Z" /></g>
+      <g transform="translate(146 164) scale(.95)"><path class="ember" d="M0 0C-16 0-20-14-12-26-9-20-5-20-5-24-6-36 2-44 6-50 5-38 18-30 18-14 18-4 10 0 0 0Z" /></g>
+      <path class="box hot" d={corners(92, 44, 200, 178, 18)} />
+    </>
+  )}
+  {kind === 'vehicle' && (
+    <>
+      <path class="post" d="M264 98V164" /><rect class="sign" x="242" y="50" width="44" height="48" rx="5" /><path class="letter" d="M258 86V62H266Q274 62 274 69.5T266 77H258" />
+      <g transform="translate(126 164) scale(1.8)"><g class="mover">
+        <path class="shape" d="M-42-8V-19Q-42-24-36-25L-26-27-17-40Q-15-43-11-43H11Q15-43 18-40L28-27 37-25Q43-24 43-18V-8Z" />
+        <path class="glass" d="M-15-27-8-36H-1V-27ZM6-27V-36H11L18-27Z" />
+        <g class="tyre"><circle cx="-23" cy="-8" r="8" /><circle cx="24" cy="-8" r="8" /></g>
+        <path class="box" d={corners(-51, -52, 52, 8, 10)} />
+      </g></g>
+    </>
+  )}
+  {kind === 'animal' && (
+    <g transform="translate(164 164) scale(2.1)"><g class="mover">
+      <path class="tail" d="M-24-25Q-39-27-35-44" />
+      <path class="shape" d="M-28-22Q-28-32-18-32H8L11-46 18-39H25L32-46V-28Q32-18 24-16V0H14V-13H-11V0H-21V-14Q-28-16-28-22Z" />
+      <circle class="eye" cx="24" cy="-30" r="2" />
+      <path class="box" d={corners(-45, -55, 42, 8, 10)} />
+    </g></g>
+  )}
+</svg>
+<style>
+  /* Strokes keep one weight at every size, matching the solution drawings. */
+  svg { width: 100%; height: 100%; background: var(--scene, var(--mist)); }
+  path, circle, rect { vector-effect: non-scaling-stroke; }
+  .shape, .tyre, .handles, .tail, .post { stroke: var(--blue-deep); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .shape { fill: var(--art-pale); } .solid .shape { fill: var(--blue); }
+  .glass, .tyre, .handles { fill: #fff; } .handles { stroke-width: 2.5; }
+  .tail, .post { fill: none; } .tail { stroke-width: 4; } .eye { fill: var(--blue-deep); }
+  .sign { fill: var(--blue); } .letter { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .ground, .smoke { fill: none; stroke: var(--art-thin); stroke-width: 2.5; stroke-linecap: round; }
+  .box { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .alert .box, .hot { stroke: var(--alert-deep); }
+  .bad { fill: var(--alert); fill-opacity: .22; stroke: var(--alert-deep); stroke-width: 2.5; stroke-linejoin: round; }
+  .roi { fill: var(--blue); fill-opacity: .1; stroke: var(--blue); stroke-width: 2.5; stroke-dasharray: 6 6; }
+  .count, .arrows { fill: none; stroke: var(--blue-deep); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .dash { stroke-dasharray: 6 9; }
+  .flame { fill: #ffd3cf; stroke: var(--alert-deep); stroke-width: 2.5; stroke-linejoin: round; } .ember { fill: var(--alert); }
+  text { fill: var(--ink); font-size: 14px; font-weight: 600; }
+  .tag rect { fill: var(--alert-deep); }
+  .tag text { fill: #fff; font-size: 10px; }
+  .flame, .ember { transform-box: fill-box; transform-origin: bottom; }
+  .tail { transform-box: fill-box; transform-origin: right bottom; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .people .mover { animation: stroll calc(5s + var(--n) * 1.5s) ease-in-out calc(var(--n) * -2s) infinite alternate; }
+    .vehicle .mover { animation: drive 7s ease-in-out infinite alternate; }
+    .animal .mover { animation: prowl 6s ease-in-out infinite alternate; }
+    .tail { animation: tail 0.9s ease-in-out infinite alternate; }
+    .line .mover { animation: cross-in 7s ease-in-out infinite alternate; }
+    .line .person + .person .mover { animation-name: cross-out; }
+    .line .arrows path { animation: nudge 1.5s ease-in-out infinite alternate; }
+    .line .arrows path + path { animation-direction: alternate-reverse; }
+    .flame, .ember { animation: flicker 0.7s ease-in-out infinite alternate; }
+    .ember { animation-duration: 0.45s; }
+    .smoke path { animation: rise 3.6s linear infinite; }
+    .smoke path + path { animation-delay: -1.8s; }
+    .hot { animation: warn 1s ease-in-out infinite alternate; }
+    .roi { animation: march 1.6s linear infinite; }
+    .zones .mover { animation: stroll 6s ease-in-out infinite alternate; }
+    .zones .bad { animation: warn 1.6s ease-in-out infinite alternate; }
+    /* The person walks into the restricted area, is flagged, then leaves. Console.astro follows the same 9s clock. */
+    .zone .mover { animation: intrude 9s linear infinite; }
+    .zone .box { animation: flag 9s linear infinite; }
+    .zone .tag { animation: tag 9s linear infinite; }
+    .zone .bad { animation: breach 9s linear infinite; }
+  }
+  @keyframes tail { from { transform: rotate(-14deg); } to { transform: rotate(12deg); } }
+  @keyframes nudge { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+  @keyframes flicker { from { transform: scale(1, 0.9) skewX(-3deg); } to { transform: scale(0.94, 1.08) skewX(4deg); } }
+  @keyframes warn { to { opacity: 0.45; } }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  @keyframes intrude { 0% { transform: translateX(-120px); opacity: 0; } 5% { opacity: 1; } 32%, 82% { transform: none; opacity: 1; } 96% { opacity: 1; } 100% { transform: translateX(105px); opacity: 0; } }
+  @keyframes tag { 0%, 17% { opacity: 0; } 18%, 100% { opacity: 1; } }
+  @keyframes breach { 0%, 17% { fill-opacity: 0.1; } 20%, 90% { fill-opacity: 0.32; } 100% { fill-opacity: 0.1; } }
+  @keyframes stroll { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+  @keyframes drive { from { transform: translateX(-12px); } to { transform: translateX(8px); } }
+  @keyframes prowl { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+  @keyframes cross-in { from { transform: translateX(-8px); } to { transform: translateX(128px); } }
+  @keyframes cross-out { from { transform: translateX(8px); } to { transform: translateX(-128px); } }
+  @keyframes rise { from { transform: translateY(12px); opacity: 0; } 35%, 60% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
+  @keyframes flag { 0%, 17% { stroke: var(--blue); } 18%, 100% { stroke: var(--alert-deep); } }
+</style>

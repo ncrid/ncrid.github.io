@@ -1,0 +1,221 @@
+# Source: product_reference/vision-intelligence-pitch-deck.pptx
+order: 1
+name: Cexas
+status: available # development | available
+featured: true
+illustration: console
+text:
+  id:
+    category: Vision Intelligence
+    tagline: "CCTV yang memahami kejadian, bukan hanya merekam"
+    summary: "Platform analitik video AI untuk keamanan, operasional, dan kepatuhan, memakai kamera yang sudah terpasang."
+    intro:
+      - "Operator tidak mungkin menatap puluhan layar selama 24 jam, dan deteksi gerak biasa memicu terlalu banyak alarm palsu. Cexas menyaring apa yang terlihat kamera, lalu meneruskan kejadian yang penting kepada petugas lengkap dengan buktinya."
+    flow:
+      - title: "Kamera"
+        text: "Memakai kamera RTSP yang sudah terpasang."
+      - title: "Deteksi"
+        text: "AI mengenali orang, wajah, kendaraan, hewan, serta api dan asap."
+      - title: "Aturan"
+        text: "Jadwal, jeda, dan batas per jam menyaring yang tidak penting."
+      - title: "Peringatan"
+        text: "Muncul di layar dan dikirim lewat Telegram, WhatsApp, atau email."
+      - title: "Tindakan"
+        text: "Petugas menerima, menugaskan, lalu menyelesaikan."
+    detections:
+      - scene: people
+        title: "Orang dan wajah"
+        text: "Menghitung orang dan mengenali yang terdaftar."
+      - scene: zone
+        title: "Area terlarang"
+        text: "Aktif sepanjang hari atau pada jam tertentu."
+      - scene: fire
+        title: "Api dan asap"
+        text: "Memberi tanda dari gambar kamera."
+      - scene: vehicle
+        title: "Kendaraan dan parkir"
+        text: "Memantau kendaraan per kamera dan zona."
+      - scene: animal
+        title: "Hewan"
+        text: "Membedakan hewan dari orang."
+      - scene: line
+        title: "Garis lintas"
+        text: "Mencatat arah masuk dan keluar."
+    features:
+      - visual: floorplan
+        title: "Memantau seluruh lokasi"
+        text: "Video langsung dengan penanda deteksi, sampai 16 kamera dalam satu layar."
+        points:
+          - "Kamera berkedip merah di denah saat ada insiden"
+          - "Gerakkan kamera, bicara lewat speaker, dan ambil snapshot"
+          - "Peringatan bila gambar beku, gelap, atau lensa tertutup"
+      - visual: zones
+        title: "Menggambar aturan di atas video"
+        text: "Zona dibuat dengan mengeklik titik pada gambar, tanpa mengisi koordinat."
+        points:
+          - "Zona terlarang yang mengikuti jadwal"
+          - "Garis hitung untuk arus masuk dan keluar"
+          - "Masker untuk layar TV atau bayangan"
+      - visual: evidence
+        title: "Menyimpan bukti yang bisa diperiksa"
+        text: "Snapshot dan klip dikunci dengan checksum SHA-256, dan setiap langkah tercatat."
+        points:
+          - "Beberapa insiden digabung dalam satu kasus"
+          - "Batas waktu penanganan per tingkat insiden"
+          - "Auditor memeriksa keaslian tanpa bisa mengubah data"
+    groups:
+      - title: "Operasional"
+        items:
+          - title: "Dashboard"
+            text: "Insiden, waktu respons, dan kondisi kamera."
+          - title: "Monitoring"
+            text: "Video langsung dan denah lantai."
+          - title: "Peringatan dan insiden"
+            text: "Terima, tugaskan, atau abaikan dengan alasan."
+          - title: "Investigasi dan bukti"
+            text: "Kasus, kronologi, dan bukti terkunci."
+          - title: "Identitas dan pengunjung"
+            text: "Penghuni, staf, tamu, dan daftar pantau."
+      - title: "Analisis"
+        items:
+          - title: "Analitik video"
+            text: "Kondisi langsung dan tren per periode."
+          - title: "Laporan"
+            text: "Sembilan laporan siap pakai, ekspor CSV."
+      - title: "Pengaturan"
+        items:
+          - title: "Kamera dan area"
+            text: "Gedung, lantai, zona, dan kamera."
+          - title: "Manajemen AI"
+            text: "Profil deteksi dan evaluasi model."
+          - title: "Aturan dan otomasi"
+            text: "Jadwal, notifikasi, dan eskalasi."
+          - title: "Administrasi sistem"
+            text: "Empat peran, retensi data, dan log audit."
+    modules:
+      base: ["Deteksi orang","Hitung orang","Garis lintas","Area pantau","Okupansi","Kepadatan","Status kamera"]
+      addons: ["Pengenalan wajah","Area terlarang","Api dan asap","Kendaraan dan parkir","Hewan","Ikuti objek (PTZ)"]
+    offer:
+      - title: "Uji coba 30 hari"
+        text: "Semua modul aktif untuk 4 kamera, tanpa lisensi."
+      - title: "Perpetual"
+        text: "Lisensi sekali beli."
+      - title: "Langganan"
+        text: "Lisensi per periode."
+      - title: "Maintenance"
+        text: "Lisensi pemeliharaan."
+    offerNote: "Yang dibatasi lisensi hanya fungsi AI. Live view, insiden, dan laporan tetap bisa dibuka."
+    uses:
+      - title: "Hunian dan apartemen"
+        text: "Mengenali penghuni dan staf, serta tamu dengan masa berlaku dan unit tujuan."
+      - title: "Gedung dan perkantoran"
+        text: "Mengawasi area terbatas di banyak lantai dari satu layar."
+      - title: "Parkir dan gerbang"
+        text: "Memantau kendaraan serta arus masuk dan keluar."
+  en:
+    category: Vision Intelligence
+    tagline: "CCTV that understands events, not just records them"
+    summary: "An AI video analytics platform for security, operations and compliance that works with the cameras you already have."
+    intro:
+      - "No operator can watch dozens of screens for 24 hours, and ordinary motion detection sets off too many false alarms. Cexas filters what the cameras see, then passes the events that matter to staff together with the evidence."
+    flow:
+      - title: "Camera"
+        text: "Uses the RTSP cameras already installed."
+      - title: "Detection"
+        text: "AI recognises people, faces, vehicles, animals, fire and smoke."
+      - title: "Rules"
+        text: "Schedules, cooldowns and hourly limits filter out what is unimportant."
+      - title: "Alert"
+        text: "Appears on screen and goes out by Telegram, WhatsApp or email."
+      - title: "Action"
+        text: "Staff accept, assign and then resolve it."
+    detections:
+      - scene: people
+        title: "People and faces"
+        text: "Counts people and recognises those enrolled."
+      - scene: zone
+        title: "Restricted areas"
+        text: "Active all day or only at set hours."
+      - scene: fire
+        title: "Fire and smoke"
+        text: "Flags them from the camera image."
+      - scene: vehicle
+        title: "Vehicles and parking"
+        text: "Tracks vehicles by camera and zone."
+      - scene: animal
+        title: "Animals"
+        text: "Tells animals apart from people."
+      - scene: line
+        title: "Line crossing"
+        text: "Records the direction, in or out."
+    features:
+      - visual: floorplan
+        title: "Watch every location"
+        text: "Live video with detection markers, up to 16 cameras on one screen."
+        points:
+          - "Cameras flash red on the floor plan during an incident"
+          - "Move cameras, talk through speakers and take snapshots"
+          - "Warnings when an image freezes, darkens or is covered"
+      - visual: zones
+        title: "Draw rules on the video"
+        text: "Create zones by clicking points on the image, with no coordinates to enter."
+        points:
+          - "Restricted zones that follow a schedule"
+          - "Counting lines for traffic in and out"
+          - "Masks for TV screens or shadows"
+      - visual: evidence
+        title: "Keep evidence that can be checked"
+        text: "Snapshots and clips are locked with a SHA-256 checksum, and every step is recorded."
+        points:
+          - "Several incidents grouped into one case"
+          - "Response time limits for each incident level"
+          - "Auditors check authenticity but cannot change data"
+    groups:
+      - title: "Operations"
+        items:
+          - title: "Dashboard"
+            text: "Incidents, response time and camera health."
+          - title: "Monitoring"
+            text: "Live video and floor plans."
+          - title: "Alerts and incidents"
+            text: "Accept, assign, or dismiss with a reason."
+          - title: "Investigation and evidence"
+            text: "Cases, timelines and locked evidence."
+          - title: "Identity and visitors"
+            text: "Residents, staff, guests and a watchlist."
+      - title: "Analysis"
+        items:
+          - title: "Video analytics"
+            text: "Live conditions and trends by period."
+          - title: "Reports"
+            text: "Nine ready-made reports with CSV export."
+      - title: "Settings"
+        items:
+          - title: "Cameras and areas"
+            text: "Buildings, floors, zones and cameras."
+          - title: "AI management"
+            text: "Detection profiles and model evaluation."
+          - title: "Rules and automation"
+            text: "Schedules, notifications and escalation."
+          - title: "System administration"
+            text: "Four roles, data retention and an audit log."
+    modules:
+      base: ["Person detection","People counting","Line crossing","Watched areas","Occupancy","Crowd density","Camera status"]
+      addons: ["Face recognition","Restricted areas","Fire and smoke","Vehicles and parking","Animals","Object tracking (PTZ)"]
+    offer:
+      - title: "30-day trial"
+        text: "Every module active for 4 cameras, no licence needed."
+      - title: "Perpetual"
+        text: "A one-time licence."
+      - title: "Subscription"
+        text: "A licence per period."
+      - title: "Maintenance"
+        text: "A maintenance licence."
+    offerNote: "Licences only limit the AI functions. Live view, incidents and reports always stay available."
+    uses:
+      - title: "Housing and apartments"
+        text: "Recognising residents and staff, plus guests with an expiry time and destination unit."
+      - title: "Buildings and offices"
+        text: "Watching restricted areas on many floors from one screen."
+      - title: "Parking and gates"
+        text: "Monitoring vehicles and traffic in and out."

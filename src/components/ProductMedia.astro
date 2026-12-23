@@ -1,0 +1,8 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { asset, type Lang } from '../i18n';
+import Console from './Console.astro';
+const { product, lang } = Astro.props as { product: CollectionEntry<'products'>; lang: Lang };
+const { illustration, image, name } = product.data;
+---
+{image ? <img src={asset(image)} alt={name} /> : illustration === 'console' && <Console lang={lang} />}

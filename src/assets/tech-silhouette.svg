@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1500">
+<!-- Tiles vertically: the traces at x=1400 and x=40 leave at the bottom and re-enter at the top.
+     Drawings stay on the right and in the margins so that lines do not run through text. -->
+<g fill="none" stroke="#e8eef8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1400 0V120Q1400 148 1372 148H1336M1336 212H1372Q1400 212 1400 240V530Q1400 558 1372 558H1330M1384 796V927Q1384 955 1356 955H1330M1330 1079H1372Q1400 1079 1400 1107V1500"/>
+<path d="M1112 148H1000Q972 148 972 120V84M1112 180H920M1112 244H1048Q1020 244 1020 272V420"/>
+<path d="M1182 302V350Q1182 378 1154 378H1100M1246 302V442Q1246 470 1218 470H1140"/>
+<path d="M1130 955H1078Q1050 955 1050 927V888M1130 1079H1048Q1020 1079 1020 1107V1152M1230 1104V1230"/>
+<path d="M40 0V500M40 1018V1500M22 0V420M22 1100V1500"/>
+<path d="M1150 78V96M1150 284V302"/><path d="M1182 78V96M1182 284V302"/><path d="M1214 78V96M1214 284V302"/><path d="M1246 78V96M1246 284V302"/><path d="M1278 78V96M1278 284V302"/><path d="M1310 78V96M1310 284V302"/><path d="M1112 116H1130M1318 116H1336"/><path d="M1112 148H1130M1318 148H1336"/><path d="M1112 180H1130M1318 180H1336"/><path d="M1112 212H1130M1318 212H1336"/><path d="M1112 244H1130M1318 244H1336"/><path d="M1112 276H1130M1318 276H1336"/></g>
+<g fill="#eff4fb"><rect x="1130" y="96" width="188" height="188" rx="12"/>
+<path d="M1122 1400Q1066 1400 1066 1346 1066 1298 1116 1292 1132 1234 1194 1234 1246 1234 1268 1276 1340 1264 1352 1324 1380 1334 1378 1370 1372 1400 1330 1400Z"/>
+<path d="M1102 616 1330 556Q1342 553 1345 565L1362 630Q1365 642 1353 645L1125 705Q1113 708 1110 696L1093 631Q1090 619 1102 616Z"/><path d="M1240 682 1272 674 1290 740H1372V712H1396V796H1372V768H1268Z"/><rect x="1130" y="930" width="200" height="50" rx="5"/><rect x="1130" y="992" width="200" height="50" rx="5"/><rect x="1130" y="1054" width="200" height="50" rx="5"/></g>
+<g fill="#fff"><rect x="1172" y="138" width="104" height="104" rx="8"/><circle cx="1140" cy="656" r="24"/></g>
+<g fill="#e8eef8"><rect x="1196" y="162" width="56" height="56" rx="5"/><circle cx="1140" cy="656" r="11"/></g>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M1226 955H1304"/><circle cx="1156" cy="955" r="4"/><circle cx="1176" cy="955" r="4"/><path d="M1226 1017H1304"/><circle cx="1156" cy="1017" r="4"/><circle cx="1176" cy="1017" r="4"/><path d="M1226 1079H1304"/><circle cx="1156" cy="1079" r="4"/><circle cx="1176" cy="1079" r="4"/></g>
+<g fill="#fff" stroke="#e8eef8" stroke-width="3.5"><circle cx="972" cy="76" r="8"/><circle cx="912" cy="180" r="8"/><circle cx="1020" cy="428" r="8"/><circle cx="1092" cy="378" r="8"/><circle cx="1132" cy="470" r="8"/><circle cx="40" cy="508" r="8"/><circle cx="40" cy="1010" r="8"/><circle cx="1050" cy="880" r="8"/><circle cx="1020" cy="1160" r="8"/></g>
+</svg>

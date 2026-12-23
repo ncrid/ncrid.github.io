@@ -1,0 +1,37 @@
+# DRAFT: confirm with the company before launch
+order: 2
+text:
+  id:
+    name: "Integrasi sistem"
+    summary: "Menghubungkan aplikasi yang sudah ada agar data tidak diketik dua kali."
+    intro:
+      - "Data yang sama sering tersimpan di beberapa aplikasi dengan isi yang berbeda. Kami menghubungkan aplikasi tersebut sehingga setiap tim memakai data yang sama tanpa harus mengganti semua sistem."
+    scope:
+      - title: "Pemetaan sistem"
+        text: "Mencatat aplikasi, pemilik data, dan aliran informasi yang ada."
+      - title: "API dan middleware"
+        text: "Membuat penghubung antara sistem internal dan layanan pihak ketiga."
+      - title: "Migrasi data"
+        text: "Memindahkan dan mencocokkan data dari sistem lama."
+      - title: "Pemantauan"
+        text: "Memberi peringatan ketika pertukaran data gagal."
+    fits:
+      - "Tim memasukkan data yang sama ke beberapa aplikasi."
+      - "Laporan antarbagian menunjukkan angka yang berbeda."
+  en:
+    name: "System integration"
+    summary: "Connecting the applications you already have, so data is not typed twice."
+    intro:
+      - "The same data often sits in several applications with different contents. We connect those applications so every team uses the same data, without replacing every system."
+    scope:
+      - title: "System mapping"
+        text: "Recording the current applications, data owners and information flows."
+      - title: "APIs and middleware"
+        text: "Building connections between internal systems and third-party services."
+      - title: "Data migration"
+        text: "Moving and reconciling data from older systems."
+      - title: "Monitoring"
+        text: "Raising an alert when a data exchange fails."
+    fits:
+      - "Teams enter the same data into several applications."
+      - "Reports from different departments show different numbers."

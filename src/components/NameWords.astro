@@ -1,0 +1,38 @@
+---
+// The logo is three letters; each word lights up the letter it stands for.
+import { t, asset, type Lang } from '../i18n';
+interface Props { lang: Lang; columns?: boolean }
+const { lang, columns = false } = Astro.props;
+const s = t(lang).home;
+const mark = asset('brand/mark.svg');
+---
+<ul class:list={{ columns }}>
+  {s.name.map((item, i) => (
+    <li>
+      <svg viewBox="20 20 389 189" aria-hidden="true">
+        <use href={`${mark}#n`} class:list={{ on: i === 0 }} />
+        <use href={`${mark}#c`} class:list={{ on: i === 1 }} />
+        <use href={`${mark}#r`} class:list={{ on: i === 2 }} />
+        {/* The lower half of the C is drawn as part of the N stroke. */}
+        {i === 1 && (
+          <>
+            <clipPath id="c-lower"><path d="M105 202 225 98H420V260H105Z" /></clipPath>
+            <g clip-path="url(#c-lower)"><use href={`${mark}#n`} class="on" /></g>
+          </>
+        )}
+      </svg>
+      <div><h3>{item.word}</h3><p>{item.text}</p></div>
+    </li>
+  ))}
+</ul>
+<style>
+  ul { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+  li { display: grid; grid-template-columns: 5.25rem 1fr; gap: 1.25rem; align-items: center; }
+  use { fill: #c3d1e8; }
+  use.on { fill: var(--blue); }
+  p { color: var(--ink-soft); }
+  @media (min-width: 54.01rem) {
+    .columns { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); }
+    .columns li { align-items: start; }
+  }
+</style>

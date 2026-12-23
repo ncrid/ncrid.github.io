@@ -1,0 +1,11 @@
+---
+// The hero towers as a faint silhouette. Put it first inside a dark element that has the class `towers`.
+import { asset } from '../i18n';
+const { eager = false, sizes = '100vw' } = Astro.props as { eager?: boolean; sizes?: string };
+---
+<img src={asset('images/hero-towers.webp')} srcset={`${asset('images/hero-towers-small.webp')} 1000w, ${asset('images/hero-towers.webp')} 2000w`} sizes={sizes} alt="" width="2000" height="1000" loading={eager ? 'eager' : 'lazy'} />
+<style>
+  :global(.towers) { position: relative; isolation: isolate; overflow: hidden; }
+  /* Only the light and dark of the photo is used, so the surface keeps its --ink colour. */
+  img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7) contrast(1.5); mix-blend-mode: luminosity; opacity: 0.55; }
+</style>

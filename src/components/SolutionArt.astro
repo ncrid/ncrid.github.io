@@ -1,0 +1,82 @@
+---
+// One drawing per solution, built from the logo's thick strokes. `id` is the YAML file name.
+// Without motion every drawing rests in its finished state.
+const { id } = Astro.props as { id: string };
+const inbound = ['M62 34H88Q106 34 106 52V75H178', 'M62 116H88Q106 116 106 98V75H178'];
+const trend = 'M45 72 81 54 117 60 153 34';
+const release = 'M164 105H184Q200 105 200 89V62';
+---
+<svg viewBox="0 0 240 150" aria-hidden="true">
+  {id === 'custom-applications' && (<>
+    <path class="pale" d="M30 24H176V122H30Z" /><path class="line" d="M30 24H176V122H30ZM30 46H176" />
+    <path class="blue grow-x" d="M44 60H102V76H44Z" />
+    <path class="thin write" pathLength="1" d="M44 90H128" /><path class="thin write late" pathLength="1" d="M44 104H112" />
+    <rect class="phone" x="150" y="50" width="54" height="86" rx="7" /><path class="blue grow-x late" d="M160 66H194V84H160Z" />
+    <path class="thin write later" pathLength="1" d="M160 98H194" /><path class="thin write last" pathLength="1" d="M160 110H182" />
+  </>)}
+  {id === 'system-integration' && (<>
+    <path class="line" d="M62 34H88Q106 34 106 52V58M62 116H88Q106 116 106 98V92M134 75H178" />
+    {inbound.map((d, i) => <circle class="packet" r="5" style={`offset-path:path("${d}");--n:${i}`} />)}
+    <rect class="pale edge" x="22" y="16" width="42" height="36" rx="4" /><rect class="pale edge" x="22" y="98" width="42" height="36" rx="4" /><rect class="blue receive" x="178" y="54" width="42" height="42" rx="4" />
+    <circle class="ring" cx="115" cy="75" r="21" />
+  </>)}
+  {id === 'data-ai' && (<>
+    {[['pale', 34, 92], ['pale', 70, 78], ['pale', 106, 84], ['blue', 142, 58]].map(([c, x, y], i) => (
+      <rect class:list={[c, 'bar']} x={x} y={y} width="22" height={126 - Number(y)} style={`--n:${i}`} />
+    ))}
+    <path class="ghost" d="M178 40H200V126H178Z" />
+    <path class="line" d={trend} /><path class="line dash" d="M153 34 189 18" /><circle class="blue tracker" r="7" style={`offset-path:path("${trend}")`} />
+  </>)}
+  {id === 'cloud-infrastructure' && (<>
+    <path class="line" d="M102 70V96" />
+    <path class="pale edge cloud" d="M74 74Q48 74 48 52 48 32 70 30 78 12 100 12 122 12 130 30 154 28 156 50 156 74 134 74Z" />
+    <path class="line" d={`${release}M190 72 200 62 210 72`} /><circle class="packet up" r="5" style={`offset-path:path("${release}");--n:0`} />
+    <rect class="blue" x="40" y="96" width="124" height="18" rx="3" /><rect class="pale edge" x="40" y="120" width="124" height="18" rx="3" />
+    {[0, 1, 2].map((i) => <circle class="led" cx={52 + i * 12} cy="105" r="3.5" fill="#fff" style={`--n:${i}`} />)}
+    {[0, 1, 2].map((i) => <circle class="blue led" cx={52 + i * 12} cy="129" r="3.5" style={`--n:${i + 1.5}`} />)}
+  </>)}
+  {id === 'operational-support' && (<>
+    <path class="pale" d="M24 26H216V96H24Z" /><path class="line faint" d="M24 64H74L88 40 108 84 122 64H216" /><path class="line pulse" pathLength="1" d="M24 64H74L88 40 108 84 122 64H216" />
+    <path class="thin" d="M48 122H200" />{[48, 100, 152].map((x, i) => <circle class="blue check" cx={x} cy="122" r="8" style={`--n:${i}`} />)}<circle class="ring small" cx="200" cy="122" r="8" />
+  </>)}
+</svg>
+<style>
+  svg { width: 100%; height: auto; background: var(--mist); border-radius: var(--radius) var(--radius) 1.6rem var(--radius); box-shadow: 0 0 0 6px #fff; }
+  .pale { fill: var(--art-pale); } .blue { fill: var(--blue); } .phone { fill: #fff; stroke: var(--blue-deep); stroke-width: 5; }
+  .edge { stroke: var(--blue-deep); stroke-width: 4; }
+  .line { fill: none; stroke: var(--blue-deep); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 2 10; } .thin { fill: none; stroke: var(--art-thin); stroke-width: 5; stroke-linecap: round; }
+  .ghost { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-dasharray: 5 5; }
+  .ring { fill: #fff; stroke: var(--blue); stroke-width: 9; } .small { stroke-width: 5; }
+  .packet { fill: #fff; stroke: var(--blue); stroke-width: 3; opacity: 0; }
+  .tracker { offset-distance: 100%; offset-rotate: 0deg; }
+  .faint { opacity: 0.25; }
+  .grow-x, .bar, .receive { transform-box: fill-box; }
+  .grow-x { transform-origin: left; } .bar { transform-origin: bottom; } .receive { transform-origin: center; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .grow-x { animation: grow-x 6s ease-out infinite; }
+    .write { stroke-dasharray: 1 1; animation: write 6s ease-out infinite; }
+    .late { animation-delay: 0.5s; } .later { animation-delay: 0.9s; } .last { animation-delay: 1.3s; }
+    .packet { animation: travel 3.6s linear calc(var(--n) * -1.8s) infinite; }
+    .receive { animation: receive 1.8s ease-out -0.4s infinite; }
+    .bar { animation: bar 6s ease-out calc(var(--n) * 0.18s) infinite; }
+    .tracker { animation: track 6s ease-in-out infinite; }
+    .dash, .ghost { animation: march 4.8s linear infinite; }
+    .cloud { animation: drift 4s ease-in-out infinite alternate; }
+    .led { animation: blink 1.8s steps(1) calc(var(--n) * -0.45s) infinite; }
+    .pulse { stroke-dasharray: 0.35 1; animation: pulse 3s linear infinite; }
+    .check { animation: check 4.5s ease-out calc(var(--n) * 0.7s) infinite; }
+  }
+  @keyframes grow-x { 0%, 4% { transform: scaleX(0); } 18%, 92% { transform: none; } 100% { transform: scaleX(0); } }
+  @keyframes write { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 9% { opacity: 1; } 26%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes travel { 0% { offset-distance: 0%; opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes receive { 0% { transform: scale(1.12); } 40%, 100% { transform: none; } }
+  @keyframes bar { 0% { transform: scaleY(0.15); } 20%, 90% { transform: none; } 100% { transform: scaleY(0.15); } }
+  @keyframes track { 0%, 10% { offset-distance: 0%; } 50%, 92% { offset-distance: 100%; } 100% { offset-distance: 0%; } }
+  @keyframes march { to { stroke-dashoffset: -60; } }
+  @keyframes drift { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+  @keyframes blink { 0% { opacity: 1; } 60%, 100% { opacity: 0.25; } }
+  @keyframes pulse { from { stroke-dashoffset: 0.35; } to { stroke-dashoffset: -1; } }
+  @keyframes check { 0% { opacity: 0.25; } 12%, 88% { opacity: 1; } 100% { opacity: 0.25; } }
+</style>

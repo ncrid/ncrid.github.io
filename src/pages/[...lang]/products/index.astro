@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProductMedia from '../../../components/ProductMedia.astro';
+import Towers from '../../../components/Towers.astro';
+import { t, href, langPaths, type Lang } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base lang={lang} page="products" title={d.products.title} description={d.products.description}>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{d.products.heading}</h1>
+      <p class="lead soft">{d.products.lead}</p>
+    </div>
+    <ul>
+      {products.map((p) => {
+        const text = p.data.text[lang];
+        const media = Boolean(p.data.image || p.data.illustration);
+        return (
+          <li class:list={['on-dark towers', { media }]}>
+            <Towers />
+            <div>
+              <h2>{p.data.name} {text.category}</h2>
+              <p class="lead">{text.summary}</p>
+              <p class="status">{d.status[p.data.status]}</p>
+              <a class="button white" href={href(lang, `products/${p.id}`)}>{d.home.productLink} {p.data.name}</a>
+            </div>
+            {media && <ProductMedia product={p} lang={lang} />}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>
+<style>
+  ul { display: grid; gap: 1.5rem; padding-bottom: var(--section); }
+  li { padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--ink); color: #fff; border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  .media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .lead { margin-top: 1rem; }
+  .status { margin-top: 1rem; color: var(--cyan); }
+  .button { margin-top: 1.75rem; }
+  @media (max-width: 60rem) { .media { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,37 @@
+# DRAFT: confirm with the company before launch
+order: 1
+text:
+  id:
+    name: "Aplikasi kustom"
+    summary: "Aplikasi web dan mobile yang dibuat mengikuti proses kerja Anda."
+    intro:
+      - "Perangkat lunak siap pakai sering memaksa tim mengubah cara kerja yang sebenarnya sudah baik. Kami merancang aplikasi dari proses yang Anda jalankan, termasuk pengecualian yang biasanya hanya diketahui orang di lapangan."
+    scope:
+      - title: "Analisis proses"
+        text: "Memetakan alur kerja, pengguna, dan aturan bisnis bersama tim Anda."
+      - title: "Desain antarmuka"
+        text: "Merancang dan menguji tampilan sebelum pengembangan dimulai."
+      - title: "Pengembangan"
+        text: "Membangun aplikasi web, mobile, dan API pendukungnya."
+      - title: "Pengujian dan peluncuran"
+        text: "Memeriksa fungsi bersama pengguna, lalu merilis secara bertahap."
+    fits:
+      - "Proses penting masih bergantung pada spreadsheet."
+      - "Aplikasi lama sulit diubah atau sudah tidak didukung."
+  en:
+    name: "Custom applications"
+    summary: "Web and mobile applications built around your own process."
+    intro:
+      - "Off-the-shelf software often makes teams change a way of working that was already sound. We design applications from the process you run, including the exceptions that usually only people on the ground know about."
+    scope:
+      - title: "Process analysis"
+        text: "Mapping workflows, users and business rules with your team."
+      - title: "Interface design"
+        text: "Designing and testing screens before development begins."
+      - title: "Development"
+        text: "Building web and mobile applications and the APIs behind them."
+      - title: "Testing and launch"
+        text: "Checking the work with users, then releasing in stages."
+    fits:
+      - "An important process still depends on spreadsheets."
+      - "An older application is hard to change or no longer supported."

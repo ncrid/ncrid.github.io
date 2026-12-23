@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DevNote from '../../components/DevNote.astro';
+import { t, langPaths, type Lang } from '../../i18n';
+import { company } from '../../data/company';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang).contact;
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const solutions = (await getCollection('solutions')).sort(byOrder);
+const products = (await getCollection('products')).sort(byOrder);
+const reachable = Boolean(company.email || company.formEndpoint);
+const showForm = reachable || import.meta.env.DEV;
+const direct = Boolean(company.email || company.phone || company.whatsapp || company.address);
+---
+<Base lang={lang} page="contact" title={s.title} description={s.description}>
+  <div class="wrap layout">
+    <div>
+      <h1>{s.heading}</h1>
+      <p class="lead soft">{s.lead}</p>
+      {direct && (
+        <section>
+          <h2>{s.direct}</h2>
+          <dl>
+            {company.email && <div><dt>{s.email}</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>}
+            {company.phone && <div><dt>{s.phone}</dt><dd><a href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}>{company.phone}</a></dd></div>}
+            {company.whatsapp && <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${company.whatsapp}`}>+{company.whatsapp}</a></dd></div>}
+            {company.address && <div><dt>{s.address}</dt><dd>{company.address}</dd></div>}
+          </dl>
+        </section>
+      )}
+    </div>
+    <div>
+      {!reachable && <DevNote>Isi email atau formEndpoint di src/data/company.ts. Sebelum itu, formulir ini tidak tampil di situs publik.</DevNote>}
+      {showForm ? (
+        <form method="post" action={company.formEndpoint ?? undefined} data-mailto={company.formEndpoint ? undefined : (company.email ?? '')}>
+          <label>{s.name}<input name="name" autocomplete="name" required /></label>
+          <label>{s.company}<input name="company" autocomplete="organization" /></label>
+          <label>{s.email}<input name="email" type="email" autocomplete="email" required /></label>
+          <label>{s.topic}
+            <select name="topic">
+              <option value={s.general}>{s.general}</option>
+              {products.map((p) => <option value={p.data.name} data-id={p.id}>{p.data.name}</option>)}
+              {solutions.map((x) => <option value={x.data.text[lang].name} data-id={x.id}>{x.data.text[lang].name}</option>)}
+            </select>
+          </label>
+          <label class="full">{s.message}<textarea name="message" rows="6" required></textarea></label>
+          <div class="full">
+            <button class="button" disabled={!reachable}>{s.send}</button>
+            {!company.formEndpoint && <p class="soft note">{s.mailNote}</p>}
+          </div>
+        </form>
+      ) : <p class="pending">{s.pending}</p>}
+    </div>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector('form');
+  if (form) {
+    // Links such as /contact/?topic=cexas preselect the topic.
+    const topic = new URLSearchParams(location.search).get('topic');
+    const option = [...form.querySelectorAll('option')].find((o) => topic && o.dataset.id === topic);
+    if (option) option.selected = true;
+
+    form.addEventListener('submit', (event) => {
+      const to = form.dataset.mailto;
+      if (to === undefined) return; // a form backend handles it
+      event.preventDefault();
+      if (!to) return;
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) ?? '').trim();
+      const sender = [get('name'), get('company'), get('email')].filter(Boolean).join('\n');
+      location.href = `mailto:${to}?subject=${encodeURIComponent(get('topic'))}&body=${encodeURIComponent(`${get('message')}\n\n${sender}`)}`;
+    });
+  }
+</script>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: start; padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+  h1 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+  .lead { margin-top: 1.5rem; }
+  section { margin-top: 2rem; }
+  h2 { font-size: 1.1875rem; font-stretch: 100%; letter-spacing: 0; }
+  dl { display: grid; gap: 0.75rem; margin-top: 1rem; }
+  dt { color: var(--ink-soft); font-size: 0.9375rem; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+  label { display: grid; gap: 0.4rem; align-content: start; font-weight: 600; }
+  .full { grid-column: 1 / -1; }
+  input, select, textarea { width: 100%; min-height: 3rem; padding: 0.65rem 0.8rem; border: 1px solid #7d8aa3; border-radius: var(--radius); background: #fff; color: var(--ink); font: inherit; font-weight: 400; }
+  textarea { resize: vertical; }
+  input:hover, select:hover, textarea:hover { border-color: var(--ink); }
+  .button:disabled { background: #68758f; cursor: not-allowed; }
+  .note { margin-top: 0.75rem; font-size: 0.9375rem; }
+  .pending { padding: 2rem; background: var(--mist); border-radius: var(--radius) var(--radius) 3.5rem var(--radius); }
+  @media (max-width: 54rem) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 34rem) { form { grid-template-columns: 1fr; } }
+</style>

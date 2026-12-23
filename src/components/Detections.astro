@@ -1,0 +1,20 @@
+---
+import { type Lang } from '../i18n';
+import Scene from './Scene.astro';
+interface Props { items: { scene: 'people' | 'zone' | 'fire' | 'vehicle' | 'animal' | 'line'; title: string; text: string }[]; lang: Lang; brief?: boolean }
+const { items, lang, brief = false } = Astro.props;
+---
+<ul class:list={{ brief, full: !brief }}>
+  {items.map((d) => <li><div><Scene kind={d.scene} lang={lang} /></div><h3>{d.title}</h3>{!brief && <p>{d.text}</p>}</li>)}
+</ul>
+<style>
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem 1.25rem; }
+  .full { --scene: #fff; } /* the full list sits on --mist */
+  .brief { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  div { aspect-ratio: 16/10; overflow: hidden; border-radius: var(--radius) var(--radius) 1.6rem var(--radius); }
+  h3 { margin-top: 0.7rem; }
+  .brief h3 { font-size: 0.9375rem; font-weight: 560; }
+  p { color: var(--ink-soft); font-size: 0.9375rem; }
+  @media (max-width: 54rem) { ul { grid-template-columns: 1fr 1fr; } .brief { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 34rem) { .brief { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,37 @@
+# DRAFT: confirm with the company before launch
+order: 3
+text:
+  id:
+    name: "Data dan AI"
+    summary: "Mengolah data operasional menjadi laporan, prediksi, dan otomatisasi."
+    intro:
+      - "AI hanya berguna bila datanya bisa dipercaya dan hasilnya dipakai dalam pekerjaan sehari-hari. Kami mulai dari merapikan sumber data, lalu menerapkan model pada keputusan yang memang membutuhkannya."
+    scope:
+      - title: "Fondasi data"
+        text: "Mengumpulkan dan merapikan data dari berbagai sumber."
+      - title: "Dasbor dan laporan"
+        text: "Menyajikan angka yang dibutuhkan untuk mengambil keputusan."
+      - title: "Model AI"
+        text: "Menerapkan prediksi, pengolahan dokumen, atau pengenalan gambar."
+      - title: "Evaluasi"
+        text: "Mengukur ketepatan model sebelum dan sesudah dipakai."
+    fits:
+      - "Laporan rutin memakan waktu berhari-hari."
+      - "Ada pekerjaan berulang yang melibatkan banyak dokumen atau gambar."
+  en:
+    name: "Data and AI"
+    summary: "Turning operational data into reports, predictions and automation."
+    intro:
+      - "AI is only useful when its data can be trusted and its results are used in everyday work. We start by putting data sources in order, then apply models to the decisions that need them."
+    scope:
+      - title: "Data foundations"
+        text: "Collecting and cleaning data from different sources."
+      - title: "Dashboards and reports"
+        text: "Presenting the numbers needed to make decisions."
+      - title: "AI models"
+        text: "Applying prediction, document processing or image recognition."
+      - title: "Evaluation"
+        text: "Measuring model accuracy before and after deployment."
+    fits:
+      - "Routine reports take days to prepare."
+      - "Repetitive work involves many documents or images."

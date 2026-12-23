@@ -1,0 +1,51 @@
+---
+// Hero drawing: existing systems on the left, what staff use on the right.
+import { t, asset, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang).visual.systems;
+const mark = asset('brand/mark.svg');
+const left = [46, 146, 246, 346];
+const right = [96, 196, 296];
+const bend = (from: number, to: number) => {
+  if (from === to) return '';
+  const d = Math.sign(to - from) * 16;
+  return `${d}`;
+};
+const inbound = left.map((y) => {
+  const d = Number(bend(y, 196));
+  return `M178 ${y}H198Q214 ${y} 214 ${y + d}V${196 - d}Q214 196 230 196H252`;
+});
+const outbound = right.map((y) => {
+  const d = Number(bend(196, y) || 0);
+  return d ? `M388 196H410Q426 196 426 ${196 + d}V${y - d}Q426 ${y} 442 ${y}H462` : 'M388 196H462';
+});
+---
+<svg viewBox="0 0 640 392" role="img" aria-label={s.alt}>
+  <g class="lines">{[...inbound, ...outbound].map((d) => <path d={d} />)}</g>
+  {[...inbound, ...outbound].map((d, i) => <circle class="dot" r="4.5" style={`offset-path:path("${d}");--n:${i}`} />)}
+  {s.from.map((label, i) => (
+    <g class="from"><rect x="1" y={left[i] - 27} width="177" height="54" rx="5" /><text x="89" y={left[i]} dy=".35em">{label}</text></g>
+  ))}
+  {s.to.map((label, i) => (
+    <g class="to"><rect x="462" y={right[i] - 27} width="177" height="54" rx="5" /><text x="550" y={right[i]} dy=".35em">{label}</text></g>
+  ))}
+  <path class="hub" d="M257 136H383Q388 136 388 141V222Q388 256 354 256H257Q252 256 252 251V141Q252 136 257 136Z" />
+  <svg x="270" y="171" width="100" height="49" viewBox="20 20 389 189"><use href={`${mark}#n`} /><use href={`${mark}#c`} /><use class="r" href={`${mark}#r`} /></svg>
+</svg>
+<style>
+  svg { width: 100%; height: auto; }
+  .lines path { fill: none; stroke: #b9d3ff; stroke-width: 2.5; }
+  .from rect { fill: #063a9c; stroke: #7fabf5; }
+  .to rect { fill: #fff; }
+  text { fill: #fff; font-size: 17px; font-weight: 560; text-anchor: middle; }
+  .to text { fill: var(--ink); }
+  .hub { fill: #fff; }
+  use { fill: var(--blue); }
+  .r { fill: var(--blue-deep); }
+  .dot { fill: #fff; opacity: 0; }
+  @media (max-width: 40rem) { text { font-size: 22px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .dot { animation: pass 5s linear calc(var(--n) * -1.3s) infinite; }
+    @keyframes pass { 0% { offset-distance: 0%; opacity: 1; } 45% { offset-distance: 100%; opacity: 1; } 46%, 100% { offset-distance: 100%; opacity: 0; } }
+  }
+</style>

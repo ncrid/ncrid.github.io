@@ -1,0 +1,26 @@
+---
+// GitHub Pages serves this one file for every unknown address, so it shows both languages.
+import Base from '../layouts/Base.astro';
+import { t, href, type Lang } from '../i18n';
+const langs: Lang[] = ['id', 'en'];
+---
+<Base lang="id" page="404" title={t('id').notFound.heading} description={t('id').notFound.text} noindex>
+  <div class="wrap">
+    {langs.map((lang, i) => {
+      const s = t(lang).notFound;
+      const Heading = i === 0 ? 'h1' : 'h2';
+      return (
+        <div lang={lang}>
+          <Heading class="title">{s.heading}</Heading>
+          <p class="soft">{s.text}</p>
+          <a class="button" href={href(lang)}>{s.action}</a>
+        </div>
+      );
+    })}
+  </div>
+</Base>
+<style>
+  .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 3.5rem; padding-block: clamp(4rem, 10vw, 9rem); }
+  .title { font-size: clamp(1.75rem, 3vw, 2.6rem); line-height: 1.12; }
+  p { margin-block: 1rem 1.75rem; }
+</style>

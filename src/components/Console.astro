@@ -1,0 +1,40 @@
+---
+// Cexas at work: one camera view and the incident it raised.
+import { t, type Lang } from '../i18n';
+import Scene from './Scene.astro';
+const { lang } = Astro.props as { lang: Lang };
+const v = t(lang).visual;
+---
+<figure>
+  <div class="frame">
+    <div class="view"><Scene kind="zone" lang={lang} label={v.console.tag} /><p>{v.console.camera}</p></div>
+    <div class="incident">
+      <p class="level">{v.console.level}</p>
+      <p class="title">{v.console.incident}</p>
+      <ol>{v.console.log.map(([time, text]) => <li><time>{time}</time> <span>{text}</span></li>)}</ol>
+    </div>
+  </div>
+  <figcaption>{v.sample}</figcaption>
+</figure>
+<style>
+  .frame { display: grid; grid-template-columns: 1.65fr 1fr; overflow: hidden; background: #fff; color: var(--ink); border-radius: var(--radius) var(--radius) var(--bend) var(--radius); }
+  .view { position: relative; min-height: 19rem; }
+  .view :global(svg) { position: absolute; inset: 0; }
+  .view p { position: absolute; left: 0.75rem; top: 0.65rem; padding: 0.15rem 0.5rem; background: #fff; border-radius: 3px; font-weight: 560; font-size: 0.8125rem; }
+  .incident { padding: 1.25rem; font-size: 0.875rem; line-height: 1.4; }
+  .level { color: var(--alert-deep); font-weight: 600; }
+  .title { margin-top: 0.3rem; font-size: 1.0625rem; font-weight: 640; line-height: 1.3; }
+  ol { margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 2.9rem 1fr; padding-block: 0.5rem; border-top: 1px solid var(--line); }
+  time { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  figcaption { margin-top: 0.6rem; color: var(--on-ink-soft); font-size: 0.8125rem; }
+  @media (max-width: 40rem) { .frame { grid-template-columns: 1fr; } .view { min-height: 0; aspect-ratio: 16/10; } }
+  @media (prefers-reduced-motion: no-preference) {
+    li { animation: log 9s linear infinite; }
+    li:nth-child(2) { animation-name: log-2; } li:nth-child(3) { animation-name: log-3; } li:nth-child(4) { animation-name: log-4; }
+  }
+  @keyframes log { 0%, 18% { opacity: 0.3; } 21%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+  @keyframes log-2 { 0%, 29% { opacity: 0.3; } 32%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+  @keyframes log-3 { 0%, 45% { opacity: 0.3; } 48%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+  @keyframes log-4 { 0%, 61% { opacity: 0.3; } 64%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+</style>

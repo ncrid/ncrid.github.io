@@ -1,0 +1,17 @@
+---
+const { heading, items } = Astro.props as { heading: string; items: { title: string; text: string }[] };
+---
+<section>
+  <h2>{heading}</h2>
+  <dl class:list={{ even: items.length % 2 === 0 }}>
+    {items.map((item) => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+  </dl>
+</section>
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: var(--section); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.75rem 2.5rem; }
+  .even { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  dt { font-size: 1.0625rem; font-weight: 640; line-height: 1.3; }
+  dd { margin-top: 0.4rem; max-width: 26rem; color: var(--ink-soft); }
+  @media (max-width: 54rem) { section { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import SolutionList from '../../../components/SolutionList.astro';
+import { t, langPaths, type Lang } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang).solutions;
+const items = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base lang={lang} page="solutions" title={s.title} description={s.description}>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{s.heading}</h1>
+      <p class="lead soft">{s.lead}</p>
+    </div>
+    <div class="list"><SolutionList items={items} lang={lang} /></div>
+  </div>
+</Base>
+<style>.list { padding-bottom: var(--section); }</style>

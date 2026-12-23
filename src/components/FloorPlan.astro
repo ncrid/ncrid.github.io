@@ -1,0 +1,52 @@
+---
+// Floor plan view in Cexas: a site from above, watched by three cameras.
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang).floorplan;
+const paths = [
+  'M150 440V330Q150 300 180 300H330Q352 300 352 278V120',
+  'M620 90H470Q440 90 440 120V250Q440 280 470 280H555',
+  'M300 440V385Q300 360 325 360H640',
+];
+const cameras: { x: number; y: number; alarm?: boolean; cone: string }[] = [
+  { x: 42, y: 42, cone: 'M42 42 330 118A298 298 0 0 1 118 330Z' },
+  { x: 678, y: 42, alarm: true, cone: 'M678 42 395 100A289 289 0 0 0 590 317Z' },
+  { x: 678, y: 438, cone: 'M678 438 400 400A281 281 0 0 1 560 183Z' },
+];
+---
+  <svg viewBox="10 0 700 486" role="img" aria-label={s.alt}>
+    <g class="cones">{cameras.map((c) => <path d={c.cone} />)}</g>
+    <g class="racks">
+      {[120, 170, 220].map((y) => <rect x="110" y={y} width="190" height="28" rx="3" />)}
+    </g>
+    <rect class="zone" x="520" y="210" width="130" height="110" rx="3" />
+    <path class="wall" d="M90 450H30V30H690V450H380M210 450H240" />
+    <g class="tracks">{paths.map((d) => <path d={d} />)}</g>
+    {paths.map((d, i) => <circle class="person" r="7" style={`offset-path:path("${d}");--n:${i}`} />)}
+    <g class="cams">{cameras.map((c) => <circle cx={c.x} cy={c.y} r="10" class:list={{ alarm: c.alarm }} />)}</g>
+    <g class="labels">
+      <text x="60" y="19">{s.camera}</text>
+      <text x="110" y="108">{s.racks}</text>
+      <text x="668" y="196" text-anchor="end">{s.zone}</text>
+      <text x="90" y="480">{s.dock}</text>
+    </g>
+  </svg>
+<style>
+  svg { width: 100%; height: 100%; }
+  path, rect, circle { vector-effect: non-scaling-stroke; }
+  .cones path { fill: var(--blue); fill-opacity: 0.12; }
+  .racks rect { fill: var(--art-pale); stroke: var(--blue-deep); stroke-width: 2.5; }
+  .wall { fill: none; stroke: var(--blue-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .zone { fill: var(--alert); fill-opacity: 0.22; stroke: var(--alert-deep); stroke-width: 2.5; }
+  .tracks path { fill: none; stroke: var(--art-thin); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+  .person { fill: #fff; stroke: var(--blue); stroke-width: 3; offset-distance: calc(38% + var(--n) * 22%); }
+  .cams circle { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+  .cams .alarm { fill: var(--alert-deep); }
+  text { fill: var(--ink); font-size: 26px; font-weight: 560; }
+    @media (prefers-reduced-motion: no-preference) {
+    .person { animation: walk calc(15s + var(--n) * 4s) linear calc(var(--n) * -6s) infinite alternate; }
+    .alarm { animation: alarm 1.6s ease-in-out infinite alternate; }
+    @keyframes alarm { to { opacity: 0.35; } }
+    @keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  }
+</style>

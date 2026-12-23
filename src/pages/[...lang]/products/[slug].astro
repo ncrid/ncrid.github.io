@@ -1,0 +1,153 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import DetailList from '../../../components/DetailList.astro';
+import Detections from '../../../components/Detections.astro';
+import FeatureVisual from '../../../components/FeatureVisual.astro';
+import ProductMedia from '../../../components/ProductMedia.astro';
+import Steps from '../../../components/Steps.astro';
+import Towers from '../../../components/Towers.astro';
+import { t, href, langPaths, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const all = await getCollection('products');
+  return langPaths().flatMap(({ params, props }) =>
+    all.map((entry) => ({ params: { ...params, slug: entry.id }, props: { ...props, entry } })),
+  );
+}
+const { lang, entry } = Astro.props as { lang: Lang; entry: CollectionEntry<'products'> };
+const d = t(lang);
+const s = d.products;
+const { name, status } = entry.data;
+const text = entry.data.text[lang];
+const ask = `${status === 'available' ? s.demo : s.ask} ${name}`;
+const contact = `${href(lang, 'contact')}?topic=${entry.id}`;
+---
+<Base lang={lang} page={`products/${entry.id}`} title={`${name} ${text.category}`} description={text.summary}>
+  <section class="top on-dark towers">
+    <Towers eager />
+    <div class="wrap">
+      <div>
+        <p class="name">{name} {text.category}</p>
+        <h1>{text.tagline}</h1>
+        <p class="lead">{text.summary}</p>
+        <p class="status">{d.status[status]}</p>
+        <a class="button white" href={contact}>{ask}</a>
+      </div>
+      <ProductMedia product={entry} lang={lang} />
+    </div>
+  </section>
+  <section class="wrap story">
+    <div class="intro">{text.intro.map((p) => <p>{p}</p>)}</div>
+    {text.flow.length > 0 && (
+      <div>
+        <h2>{s.flow}</h2>
+        <Steps items={text.flow} />
+        <p class="soft">{s.flowNote}</p>
+      </div>
+    )}
+  </section>
+  {text.detections.length > 0 && (
+    <section class="mist"><div class="wrap side"><h2>{s.detections}</h2><Detections items={text.detections} lang={lang} /></div></section>
+  )}
+  {text.features.length > 0 && (
+    <section class="wrap features">
+      <h2>{s.features}</h2>
+      <div>
+        {text.features.map((f) => (
+          <article>
+            <FeatureVisual kind={f.visual} lang={lang} />
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            <ul>{f.points.map((p) => <li>{p}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p class="soft sample">{d.visual.sample}</p>
+    </section>
+  )}
+  {text.capabilities.length > 0 && <div class="wrap"><DetailList heading={status === 'available' ? s.capabilitiesAvailable : s.capabilities} items={text.capabilities} /></div>}
+  {text.groups.length > 0 && (
+    <section class="mist">
+      <div class="wrap groups">
+        <h2>{s.groups}</h2>
+        <div>
+          {text.groups.map((g) => (
+            <div>
+              <h3>{g.title}</h3>
+              <dl>{g.items.map((i) => <div><dt>{i.title}</dt><dd>{i.text}</dd></div>)}</dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  {text.modules && (
+    <section class="wrap side modules">
+      <h2>{s.modules}</h2>
+      <div>
+        <div><h3>{s.base}</h3><ul>{text.modules.base.map((m) => <li>{m}</li>)}</ul></div>
+        <div><h3>{s.addons}</h3><ul>{text.modules.addons.map((m) => <li>{m}</li>)}</ul></div>
+      </div>
+    </section>
+  )}
+  {text.offer.length > 0 && (
+    <section class="wrap offer">
+      <h2>{s.offer}</h2>
+      <dl>{text.offer.map((o) => <div><dt>{o.title}</dt><dd>{o.text}</dd></div>)}</dl>
+      {text.offerNote && <p class="soft">{text.offerNote}</p>}
+    </section>
+  )}
+  {text.uses.length > 0 && <div class="wrap uses"><DetailList heading={s.uses} items={text.uses} /></div>}
+  <section class="wrap ask">
+    <p class="lead">{s.askLead[status]}</p>
+    <a class="button" href={contact}>{ask}</a>
+  </section>
+</Base>
+<style>
+  .top { background: var(--ink); color: #fff; border-bottom-right-radius: var(--bend); }
+  .top .wrap { display: grid; grid-template-columns: 1fr 1.7fr; gap: 2.25rem clamp(2rem, 4.5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 4.5vw, 4rem); }
+  .name { font-weight: 640; }
+  h1 { margin-top: 0.6rem; font-size: clamp(1.9rem, 2.9vw, 2.5rem); }
+  .top .lead { margin-top: 1rem; }
+  .status { margin-top: 0.9rem; color: var(--cyan); }
+  .mist { background: var(--mist); }
+
+  .story { display: grid; gap: 2.25rem; padding-block: var(--section); }
+  .intro p { max-width: 52rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.5; }
+  .features article p { margin-top: 0.25rem; color: var(--ink-soft); font-size: 0.9375rem; }
+
+  .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); padding-block: var(--section); }
+  .features, .groups { padding-block: var(--section); }
+  .features > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.5rem; margin-top: 1.5rem; }
+  .features h3 { margin-top: 1rem; }
+  .features ul { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; }
+  .features li { padding-block: 0.5rem; border-top: 1px solid var(--line); }
+  .sample { margin-top: 1rem; font-size: 0.8125rem; }
+
+  .groups > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.5rem; }
+  .groups h3 { padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); }
+  .groups dl div { padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; }
+  dd { color: var(--ink-soft); font-size: 0.9375rem; }
+
+  .modules { padding-bottom: 0; }
+  .modules > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
+  .modules ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; margin-top: 0.6rem; color: var(--ink-soft); }
+
+  .top .button { margin-top: 1.4rem; }
+  .offer { padding-top: var(--section); }
+  .offer dl { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); margin-block: 1.25rem 0.9rem; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+  .offer dl div { padding: 1.25rem; border-left: 1px solid var(--line); }
+  .offer dl div:first-child { border-left: 0; background: var(--blue-deep); color: #fff; }
+  .offer dl div:first-child dd { color: #fff; }
+  .offer dt { font-size: 1.1875rem; }
+
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+  @media (max-width: 60rem) {
+    .offer dl { grid-template-columns: 1fr; }
+    .offer dl div { border-left: 0; border-top: 1px solid var(--line); }
+    .top .wrap, .side, .features > div, .groups > div { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 34rem) { .modules > div { grid-template-columns: 1fr; } }
+</style>
