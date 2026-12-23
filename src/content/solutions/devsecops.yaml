@@ -1,0 +1,37 @@
+# DRAFT: confirm with the company before launch
+order: 5
+text:
+  id:
+    name: "DevSecOps"
+    summary: "Menjalankan CI/CD beserta keamanannya, agar tim Anda fokus mengembangkan produk."
+    intro:
+      - "Menyiapkan pipeline, memeriksa keamanan, dan mengatur rilis menyita waktu tim pengembang. Kami membangun dan mengelola proses CI/CD dengan pemeriksaan keamanan di setiap tahap, sehingga tim Anda dapat memusatkan perhatian pada produk."
+    scope:
+      - title: "Pipeline CI/CD"
+        text: "Mengotomatiskan build, pengujian, dan rilis untuk setiap perubahan kode."
+      - title: "Pemeriksaan keamanan"
+        text: "Memindai kode, dependensi, dan container sebelum dirilis."
+      - title: "Akses dan kredensial"
+        text: "Mengatur hak akses serta menyimpan kunci dan kata sandi dengan aman."
+      - title: "Pengelolaan harian"
+        text: "Memantau pipeline, menangani kegagalan, dan menindaklanjuti temuan keamanan."
+    fits:
+      - "Pengembang lebih sibuk mengurus rilis daripada membangun fitur."
+      - "Keamanan baru diperiksa menjelang rilis, atau sesudahnya."
+  en:
+    name: "DevSecOps"
+    summary: "Running CI/CD and its security, so your team can focus on the product."
+    intro:
+      - "Setting up pipelines, checking security and managing releases takes time away from developers. We build and run the CI/CD process with security checks at every stage, so your team can concentrate on product development."
+    scope:
+      - title: "CI/CD pipeline"
+        text: "Automating builds, tests and releases for every code change."
+      - title: "Security checks"
+        text: "Scanning code, dependencies and containers before release."
+      - title: "Access and credentials"
+        text: "Managing permissions and storing keys and passwords safely."
+      - title: "Day-to-day operation"
+        text: "Watching the pipeline, handling failures and following up security findings."
+    fits:
+      - "Developers spend more time on releases than on features."
+      - "Security is only checked just before a release, or after it."

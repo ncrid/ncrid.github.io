@@ -76,8 +76,24 @@ h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08; }
 h2 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); }
 h3 { font-size: 1.0625rem; font-weight: 640; line-height: 1.3; }
 p { text-wrap: pretty; }
-a { color: var(--link); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+/* Links carry a round-ended bar instead of an underline. --bar is its thickness; 0px hides it. */
+a, .as-link {
+  --bar: 3px;
+  --bar-y: calc(100% + 3px);
+  padding-bottom: 5px;
+  color: var(--link);
+  text-decoration: none;
+  background:
+    radial-gradient(circle closest-side, currentColor 85%, transparent) 0 var(--bar-y) / var(--bar) var(--bar),
+    radial-gradient(circle closest-side, currentColor 85%, transparent) 100% var(--bar-y) / var(--bar) var(--bar),
+    linear-gradient(currentColor, currentColor) 50% var(--bar-y) / calc(100% - var(--bar)) var(--bar);
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+a:hover, .as-link:hover { --bar: 4px; --bar-y: calc(100% + 4px); }
+@media (forced-colors: active) { a, .as-link { text-decoration: underline; } }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: #fff; }
 

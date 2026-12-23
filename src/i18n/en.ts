@@ -31,7 +31,7 @@ export const en: Dictionary = {
   },
   solutions: {
     title: 'Solutions',
-    description: 'Nacara technology services: custom applications, system integration, data and AI, cloud, and operational support.',
+    description: 'Nacara technology services: custom applications, system integration, data and AI, cloud, DevSecOps, and operational support.',
     heading: 'Technology solutions, from design to daily operation',
     lead: 'Each service can stand alone or be combined into a single engagement.',
     scope: 'Scope of work',

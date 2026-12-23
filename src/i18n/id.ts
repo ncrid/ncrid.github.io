@@ -29,7 +29,7 @@ export const id = {
   },
   solutions: {
     title: 'Solusi',
-    description: 'Layanan teknologi Nacara: aplikasi kustom, integrasi sistem, data dan AI, cloud, serta dukungan operasional.',
+    description: 'Layanan teknologi Nacara: aplikasi kustom, integrasi sistem, data dan AI, cloud, DevSecOps, serta dukungan operasional.',
     heading: 'Solusi teknologi, dari rancangan sampai operasional',
     lead: 'Setiap layanan dapat berjalan sendiri atau digabung dalam satu pekerjaan.',
     scope: 'Lingkup pekerjaan',

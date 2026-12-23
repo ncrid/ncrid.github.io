@@ -20,6 +20,8 @@ Semua bentuk berasal dari logo. Halaman baru memakai token di `src/styles/global
 
 **Gerak.** Semua ilustrasi bergerak pelan untuk menunjukkan apa yang dikerjakan sistem. Gambar harus tetap lengkap saat diam: gerak berhenti lewat tombol di footer atau bila perangkat meminta gerak minimal. Teks dan tata letak tidak dianimasikan.
 
+**Tautan.** Garis di bawah teks berujung bulat, bukan `text-decoration`. Tebalnya diatur `--bar` (0px menyembunyikan) di `global.css`; menebal saat disorot. Di navigasi garis hanya muncul saat disorot.
+
 **Hindari.** Gradasi, kartu dengan ikon, bingkai jendela tiruan, label huruf kapital di atas judul, panah pada tautan, angka atau testimoni yang tidak bisa dibuktikan, serta foto orang dari stok.
 
 **Foto.** Hanya foto gedung di beranda: bernada biru Nacara di hero, dan sebagai siluet samar bernada `--night` di bidang produk (`Towers.astro`). Teks putih di atasnya harus tetap terbaca.

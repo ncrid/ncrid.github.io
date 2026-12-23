@@ -4,6 +4,7 @@
 const { id } = Astro.props as { id: string };
 const inbound = ['M62 34H88Q106 34 106 52V75H178', 'M62 116H88Q106 116 106 98V75H178'];
 const trend = 'M45 72 81 54 117 60 153 34';
+const loop = 'M120 75C104 50 88 38 66 38A37 37 0 0 0 66 112C88 112 104 100 120 75C136 50 152 38 174 38A37 37 0 0 1 174 112C152 112 136 100 120 75Z';
 const release = 'M164 105H184Q200 105 200 89V62';
 ---
 <svg viewBox="0 0 240 150" aria-hidden="true">
@@ -35,6 +36,12 @@ const release = 'M164 105H184Q200 105 200 89V62';
     {[0, 1, 2].map((i) => <circle class="led" cx={52 + i * 12} cy="105" r="3.5" fill="#fff" style={`--n:${i}`} />)}
     {[0, 1, 2].map((i) => <circle class="blue led" cx={52 + i * 12} cy="129" r="3.5" style={`--n:${i + 1.5}`} />)}
   </>)}
+  {id === 'devsecops' && (<>
+    <path class="pale" d={loop} /><path class="line" d={loop} />
+    {[0, 1].map((i) => <circle class="packet loop" r="5" style={`offset-path:path("${loop}");--n:${i}`} />)}
+    <path class="line slim" d="M55 65 45 75 55 85M69 65 79 75 69 85M178 88V63M168 72 178 62 188 72" />
+    <path class="blue shield" d="M120 36 149 46V74Q149 101 120 115 91 101 91 74V46Z" /><path class="tick" pathLength="1" d="M107 75 117 85 134 65" />
+  </>)}
   {id === 'operational-support' && (<>
     <path class="pale" d="M24 26H216V96H24Z" /><path class="line faint" d="M24 64H74L88 40 108 84 122 64H216" /><path class="line pulse" pathLength="1" d="M24 64H74L88 40 108 84 122 64H216" />
     <path class="thin" d="M48 122H200" />{[48, 100, 152].map((x, i) => <circle class="blue check" cx={x} cy="122" r="8" style={`--n:${i}`} />)}<circle class="ring small" cx="200" cy="122" r="8" />
@@ -50,6 +57,8 @@ const release = 'M164 105H184Q200 105 200 89V62';
   .ring { fill: var(--paper); stroke: var(--blue); stroke-width: 9; } .small { stroke-width: 5; }
   .packet { fill: #fff; stroke: var(--blue); stroke-width: 3; opacity: 0; }
   .tracker { offset-distance: 100%; offset-rotate: 0deg; }
+  .slim { stroke-width: 4; } .shield { stroke: var(--mist); stroke-width: 5; }
+  .tick { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
   .faint { opacity: 0.25; }
   .grow-x, .bar, .receive { transform-box: fill-box; }
   .grow-x { transform-origin: left; } .bar { transform-origin: bottom; } .receive { transform-origin: center; }
@@ -59,6 +68,8 @@ const release = 'M164 105H184Q200 105 200 89V62';
     .write { stroke-dasharray: 1 1; animation: write 6s ease-out infinite; }
     .late { animation-delay: 0.5s; } .later { animation-delay: 0.9s; } .last { animation-delay: 1.3s; }
     .packet { animation: travel 3.6s linear calc(var(--n) * -1.8s) infinite; }
+    .loop { animation: circuit 7s linear calc(var(--n) * -3.5s) infinite; }
+    .tick { stroke-dasharray: 1 1; animation: write 6s ease-out infinite; }
     .receive { animation: receive 1.8s ease-out -0.4s infinite; }
     .bar { animation: bar 6s ease-out calc(var(--n) * 0.18s) infinite; }
     .tracker { animation: track 6s ease-in-out infinite; }
@@ -71,6 +82,7 @@ const release = 'M164 105H184Q200 105 200 89V62';
   @keyframes grow-x { 0%, 4% { transform: scaleX(0); } 18%, 92% { transform: none; } 100% { transform: scaleX(0); } }
   @keyframes write { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 9% { opacity: 1; } 26%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
   @keyframes travel { 0% { offset-distance: 0%; opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes circuit { from { offset-distance: 0%; opacity: 1; } to { offset-distance: 100%; opacity: 1; } }
   @keyframes receive { 0% { transform: scale(1.12); } 40%, 100% { transform: none; } }
   @keyframes bar { 0% { transform: scaleY(0.15); } 20%, 90% { transform: none; } 100% { transform: scaleY(0.15); } }
   @keyframes track { 0%, 10% { offset-distance: 0%; } 50%, 92% { offset-distance: 100%; } 100% { offset-distance: 0%; } }

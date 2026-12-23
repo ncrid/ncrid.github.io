@@ -43,6 +43,7 @@ const links = [
 <style>
   header { position: sticky; top: 0; z-index: 10; background: var(--ground); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 4.75rem; }
+  .logo { padding: 0; background: none; }
   .logo img { width: 13rem; height: auto; }
   .dark, :global([data-theme='dark']) .light { display: none; }
   :global([data-theme='dark']) .dark { display: block; }
@@ -50,8 +51,8 @@ const links = [
   .panel, nav ul { display: flex; align-items: center; }
   .panel { gap: 1.25rem; }
   nav ul { gap: 0.5rem; }
-  nav a { display: block; padding: 0.55rem 0.8rem; color: var(--ink); font-weight: 520; text-decoration: none; }
-  nav a:hover { color: var(--link); text-decoration: underline; }
+  nav a { display: block; padding: 0.55rem 0.8rem; color: var(--ink); font-weight: 520; --bar: 0px; }
+  nav a:hover { color: var(--link); --bar: 3px; }
   nav a[aria-current] { color: var(--link); }
   .panel .button { padding-block: 0.65rem; }
   .toggle { display: none; }

@@ -33,7 +33,7 @@ const s = t(lang);
     <div class="legal">
       <p>© {new Date().getFullYear()} {company.legalName}</p>
       <div class="tools">
-        <button class="motion" type="button" data-pause={s.motion.pause} data-play={s.motion.play}>{s.motion.pause}</button>
+        <button class="motion as-link" type="button" data-pause={s.motion.pause} data-play={s.motion.play}>{s.motion.pause}</button>
         <LangSwitch lang={lang} page={page} />
       </div>
     </div>
@@ -61,11 +61,11 @@ const s = t(lang);
   .who img { width: 12.5rem; height: auto; }
   .reach { display: grid; align-content: start; gap: 1.25rem; }
   .links { display: flex; flex-wrap: wrap; align-content: start; gap: 0.5rem 2rem; }
-  .links a { display: block; padding-block: 0.35rem; color: #fff; text-decoration: none; }
-  .links a:hover { text-decoration: underline; }
+  .links a { display: block; padding-block: 0.35rem; color: #fff; --bar: 0px; }
+  .links a:hover { --bar: 3px; }
   .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-bottom: 2rem; color: var(--on-ink-soft); font-size: 0.9375rem; }
   .tools { display: flex; align-items: center; gap: 1rem; }
-  .motion { padding: 0.5rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+  .motion { padding: 0.5rem 0; border: 0; background-color: transparent; color: inherit; font: inherit; cursor: pointer; }
   .motion:hover { color: #fff; }
   @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
   .legal :global(.langs) { margin-right: -0.6rem; }

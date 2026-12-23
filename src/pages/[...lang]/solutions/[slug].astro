@@ -54,6 +54,7 @@ const text = entry.data.text[lang];
   .context ul { margin-top: 0.75rem; border-bottom: 1px solid var(--line); }
   .context li { padding-block: 0.7rem; border-top: 1px solid var(--line); }
   .others { padding-bottom: var(--section); }
+  @media (min-width: 70.01rem) { .others { --column: 12rem; } }
   .others h2 { margin-bottom: 1.5rem; }
   @media (max-width: 54rem) { .page-head { grid-template-columns: 1fr; } .page-head :global(svg) { max-width: 16rem; } .context .wrap { grid-template-columns: 1fr; } }
 </style>
