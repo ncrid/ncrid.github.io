@@ -16,7 +16,7 @@ Butuh Node 22.12 atau lebih baru.
 
 | Yang diubah | Lokasi |
 |---|---|
-| Email, telepon, alamat, tanggal berdiri, LinkedIn | `src/data/company.ts` |
+| Email, telepon, alamat, tanggal berdiri, media sosial | `src/data/company.ts` |
 | Produk | `src/content/products/*.yaml` |
 | Solusi | `src/content/solutions/*.yaml` |
 | Teks halaman | `src/i18n/id.ts` dan `src/i18n/en.ts` |

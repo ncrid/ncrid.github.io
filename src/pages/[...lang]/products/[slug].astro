@@ -48,7 +48,7 @@ const contact = `${href(lang, 'contact')}?topic=${entry.id}`;
     )}
   </section>
   {text.detections.length > 0 && (
-    <section class="mist"><div class="wrap side"><h2>{s.detections}</h2><Detections items={text.detections} lang={lang} /></div></section>
+    <section class="mist"><div class="wrap seen"><h2>{s.detections}</h2><Detections items={text.detections} lang={lang} /></div></section>
   )}
   {text.features.length > 0 && (
     <section class="wrap features">
@@ -118,7 +118,8 @@ const contact = `${href(lang, 'contact')}?topic=${entry.id}`;
   .features article p { margin-top: 0.25rem; color: var(--ink-soft); font-size: 0.9375rem; }
 
   .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); padding-block: var(--section); }
-  .features, .groups { padding-block: var(--section); }
+  .seen h2 { margin-bottom: 1.5rem; }
+  .features, .groups, .seen { padding-block: var(--section); }
   .features > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.5rem; margin-top: 1.5rem; }
   .features h3 { margin-top: 1rem; }
   .features ul { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; }

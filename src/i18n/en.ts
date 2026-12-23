@@ -131,7 +131,7 @@ export const en: Dictionary = {
     address: 'Address',
   },
   band: { heading: 'Have a system that needs building or fixing?', action: 'Talk to us' },
-  footer: { summary: 'Technology solutions and product development.' },
+  footer: { summary: 'Technology solutions and product development.', social: 'Social media' },
   motion: { pause: 'Pause animations', play: 'Play animations' },
   notFound: { heading: 'Page not found', text: 'The address may be mistyped, or the page has moved.', action: 'Go to home' },
 };

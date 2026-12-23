@@ -8,7 +8,7 @@ const { items, lang, brief = false } = Astro.props;
   {items.map((d) => <li><div><Scene kind={d.scene} lang={lang} /></div><h3>{d.title}</h3>{!brief && <p>{d.text}</p>}</li>)}
 </ul>
 <style>
-  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem 1.25rem; }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; }
   .full { --scene: #fff; } /* the full list sits on --mist */
   .brief { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
   div { aspect-ratio: 16/10; overflow: hidden; border-radius: var(--radius) var(--radius) 1.6rem var(--radius); }

@@ -2,6 +2,7 @@
 import { t, href, asset, type Lang } from '../i18n';
 import { company } from '../data/company';
 import LangSwitch from './LangSwitch.astro';
+import Social from './Social.astro';
 const { lang, page } = Astro.props as { lang: Lang; page: string };
 const s = t(lang);
 ---
@@ -19,13 +20,15 @@ const s = t(lang);
         <p>{s.footer.summary}</p>
         {company.address && <p>{company.address}</p>}
       </div>
-      <ul class="links">
-        <li><a href={href(lang, 'solutions')}>{s.nav.solutions}</a></li>
-        <li><a href={href(lang, 'products')}>{s.nav.products}</a></li>
-        <li><a href={href(lang, 'about')}>{s.nav.about}</a></li>
-        {company.email && <li><a href={`mailto:${company.email}`}>{company.email}</a></li>}
-        {company.linkedin && <li><a href={company.linkedin}>LinkedIn</a></li>}
-      </ul>
+      <div class="reach">
+        <ul class="links">
+          <li><a href={href(lang, 'solutions')}>{s.nav.solutions}</a></li>
+          <li><a href={href(lang, 'products')}>{s.nav.products}</a></li>
+          <li><a href={href(lang, 'about')}>{s.nav.about}</a></li>
+          {company.email && <li><a href={`mailto:${company.email}`}>{company.email}</a></li>}
+        </ul>
+        <Social lang={lang} />
+      </div>
     </div>
     <div class="legal">
       <p>© {new Date().getFullYear()} {company.legalName}</p>
@@ -56,6 +59,7 @@ const s = t(lang);
   .ask + .base { border-top: 1px solid #2c3857; }
   .who { display: grid; gap: 1rem; max-width: 24rem; color: var(--on-ink-soft); }
   .who img { width: 12.5rem; height: auto; }
+  .reach { display: grid; align-content: start; gap: 1.25rem; }
   .links { display: flex; flex-wrap: wrap; align-content: start; gap: 0.5rem 2rem; }
   .links a { display: block; padding-block: 0.35rem; color: #fff; text-decoration: none; }
   .links a:hover { text-decoration: underline; }

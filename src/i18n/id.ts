@@ -129,7 +129,7 @@ export const id = {
     address: 'Alamat',
   },
   band: { heading: 'Punya sistem yang perlu dibangun atau dibenahi?', action: 'Bicarakan dengan kami' },
-  footer: { summary: 'Solusi teknologi dan pengembangan produk.' },
+  footer: { summary: 'Solusi teknologi dan pengembangan produk.', social: 'Media sosial' },
   motion: { pause: 'Hentikan animasi', play: 'Jalankan animasi' },
   notFound: { heading: 'Halaman tidak ditemukan', text: 'Alamatnya mungkin salah ketik atau halamannya sudah dipindahkan.', action: 'Ke beranda' },
 };

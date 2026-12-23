@@ -17,10 +17,12 @@ const solid = (i: number) => (kind === 'people' && i === 1) || (kind === 'line' 
 // Detection marker: four corners around the object.
 const corners = (l: number, t: number, r: number, b: number, c = 12) =>
   `M${l} ${t + c}V${t}H${l + c}M${r - c} ${t}H${r}V${t + c}M${r} ${b - c}V${b}H${r - c}M${l + c} ${b}H${l}V${b - c}`;
+// How far each drawing sits below the middle, so the view can follow it and centre it.
+const low = { people: 16, zone: label ? 4 : 20, fire: 11, vehicle: 14, animal: 15, line: 3, zones: 6 }[kind];
 const tag = label ? label.length * 5.6 + 14 : 0;
 // The drawing area is 320 x 200; the wider viewBox leaves clear space around it.
 ---
-<svg class={kind} viewBox="-48 -30 416 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class={kind} viewBox={`-48 ${low - 30} 416 260`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   {['people', 'fire', 'vehicle', 'animal', 'line'].includes(kind) && <path class="ground" d={`M24 ${kind === 'line' ? 170 : 164}H296`} />}
   {kind === 'zone' && <path class="bad" d="M78 122H242L286 182H34Z" />}
   {kind === 'zones' && (
