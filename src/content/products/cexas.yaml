@@ -112,6 +112,8 @@ text:
         text: "Mengawasi area terbatas di banyak lantai dari satu layar."
       - title: "Parkir dan gerbang"
         text: "Memantau kendaraan serta arus masuk dan keluar."
+      - title: "Bandara"
+        text: "Memantau kepadatan antrean terminal, area terbatas, dan kendaraan di area penjemputan."
   en:
     category: Vision Intelligence
     tagline: "CCTV that understands events, not just records them"
@@ -219,3 +221,5 @@ text:
         text: "Watching restricted areas on many floors from one screen."
       - title: "Parking and gates"
         text: "Monitoring vehicles and traffic in and out."
+      - title: "Airports"
+        text: "Monitoring terminal queue density, restricted areas and vehicles at the pick-up zone."
