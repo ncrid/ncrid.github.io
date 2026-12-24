@@ -36,6 +36,8 @@ const organization = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Temporary, until the release: show the under-construction page first. Not access control. */}
+    <script is:inline define:vars={{ gate: asset('under-construction/') }}>try { if (!localStorage.getItem('entered')) location.replace(gate); } catch {}</script>
     <script is:inline>try { document.documentElement.dataset.motion = localStorage.getItem('motion') || 'playing'; if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

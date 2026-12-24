@@ -12,6 +12,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap({
     i18n: { defaultLocale: 'en', locales: { en: 'en', id: 'id-ID' } },
-    filter: (page) => !new URL(page).pathname.startsWith(`${base.replace(/\/$/, '')}/en/`), // redirects only
+    filter: (page) => !new URL(page).pathname.startsWith(`${base.replace(/\/$/, '')}/en/`) // redirects only
+      && !page.endsWith('/under-construction/'),
   })],
 });

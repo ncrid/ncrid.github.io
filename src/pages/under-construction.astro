@@ -1,0 +1,51 @@
+---
+// Temporary, until the release: Base.astro sends first-time visitors here, and the buttons let them in.
+import '../styles/global.css';
+import { asset, href, type Lang } from '../i18n';
+import { company } from '../data/company';
+const texts: { lang: Lang; heading: string; text: string; enter: string }[] = [
+  { lang: 'en', heading: 'Our website is under construction', text: 'We are getting it ready. Until then, you can reach us by email.', enter: 'Enter website' },
+  { lang: 'id', heading: 'Website kami sedang disiapkan', text: 'Sementara itu, Anda bisa menghubungi kami lewat email.', enter: 'Masuk ke website' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${company.brand} | Under construction`}</title>
+    <meta name="description" content={texts[0].text} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0d152e" />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+  </head>
+  <body class="on-dark">
+    <div class="wrap">
+      <img src={asset('brand/logo-on-dark.svg')} alt="Nacara, PT Nalar Cakra Rekacipta" width="966" height="189" />
+      <div class="texts">
+        {texts.map(({ lang, heading, text, enter }, i) => {
+          const Heading = i === 0 ? 'h1' : 'h2';
+          return <div lang={lang}><Heading class="title">{heading}</Heading><p>{text}</p><a class="button" href={href(lang)}>{enter}</a></div>;
+        })}
+      </div>
+      {company.email && <p><a href={`mailto:${company.email}`}>{company.email}</a></p>}
+    </div>
+    <script is:inline>
+      const buttons = document.querySelectorAll('.button');
+      buttons.forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('entered', 'yes'); } catch {} }));
+      // The Enter key works too, unless a link already has the focus.
+      document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.repeat && !e.target.closest('a')) buttons[0].click(); });
+    </script>
+  </body>
+</html>
+<style>
+  body { background: var(--night); color: #fff; }
+  .wrap { display: grid; align-content: center; gap: clamp(2.5rem, 6vw, 4rem); min-height: 100vh; min-height: 100svh; padding-block: 3rem; }
+  img { width: 24rem; height: auto; }
+  .texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem 4rem; }
+  .title { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; }
+  .texts p { margin-top: 1rem; max-width: 28rem; color: var(--on-ink-soft); }
+  .button { margin-top: 1.75rem; }
+  .wrap > p a { color: #fff; font-size: 1.125rem; font-weight: 600; }
+</style>

@@ -42,6 +42,12 @@ Halaman produk, daftar produk, beranda, dan pilihan topik di formulir ikut diper
 
 Alamat situs dan sub-folder repositori diatur otomatis oleh workflow. Untuk domain sendiri, isi **Custom domain** di halaman yang sama, lalu jalankan ulang workflow.
 
+## Sementara: halaman "under construction"
+
+Sebelum rilis, pengunjung baru diarahkan ke `src/pages/under-construction.astro` dan masuk lewat tombolnya (atau tombol Enter). Browser mengingatnya, jadi halaman itu hanya muncul sekali. Ini bukan pengaman: siapa pun bisa masuk.
+
+Saat rilis, hapus file itu, skrip `gate` di `src/layouts/Base.astro`, dan filter `/under-construction/` di `astro.config.mjs`.
+
 ## Menambah solusi
 
 Salin salah satu file di `src/content/solutions/`, lalu tambahkan gambarnya di `src/components/SolutionArt.astro` dengan nama file yang sama.
